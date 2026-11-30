@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "u33-n1",
+      "type": "clase",
+      "title": "Unit 33: Present key points in a presentation",
+      "tags": ["presentaciones", "business-english", "speaking"],
+      "date": "2026-11-26",
+      "body": "## Objetivo\nPresentar los puntos clave de una presentación: introducirlos, llegar al punto principal, enfatizar y apoyarte con gestos (Business English 7, Unidad 33).\n\n## Introducir un punto clave\n- Where / How / When / What / Why …? (abrir con una pregunta)\n- A critical aspect of this is …\n- One of the key factors we need to consider is …\n\n## Llegar al punto principal\n- What I believe / recommend / suggest / propose is …\n- And here we come to the main point …\n- This, in my view, is the crux of the matter.\n\n## Enfatizar y resaltar\n- In particular, …\n- It’s especially important that …\n- I’d particularly like to point out …\n- In particular, we should focus on …\n- There are a couple of points I’d like to emphasize here …\n\n## Gestos\n- **Descriptive**: expresan tamaño, forma, lugar o movimiento.\n- **Emphatic**: refuerzan una idea.\n- **Counting**: marcan los puntos de un argumento o los pasos de un procedimiento.\n- **Attitude**: transmiten lo que siente quien habla.\n\n## Tarea final\nPiensa en un cambio reciente o próximo en tu trabajo. Haz un esquema con tres puntos clave y, para cada uno, dos o tres datos en los que pondrás énfasis. Practícalo con un compañero.\n\nListening 1: el audio no viene en el PDF. Online Practice: vacío en el PDF."
+    },
+    {
+      "id": "u33-g1",
+      "type": "gloss",
+      "title": "Frases para destacar puntos clave en una presentación",
+      "tags": ["presentaciones", "frases", "speaking"],
+      "date": "2026-11-26",
+      "body": "## Para introducir un punto\n- One of the key factors we need to consider is cost.\n- A critical aspect of this is security.\n- How can we reduce errors in production?\n\n## Para el punto principal\n- What I recommend is a rethink of our process.\n- And here we come to the main point: the deadline.\n- This, in my view, is the crux of the matter.\n\n## Para enfatizar\n- In particular, sales in Mexico were extremely good.\n- It’s especially important that we meet the deadline.\n- I’d particularly like to point out the delivery times.\n- There are a couple of points I’d like to emphasize here.\n\n## Gramática\n- What I recommend **is** to… / What I recommend **is** that we…\n- In particular, we should focus **on** improving quality (on + -ing)."
+    }
+  ],
+  "vocab": [
+    {"id": "u33-v01", "word": "the crux of the matter", "meaning": "el meollo del asunto, lo esencial", "example": "Slow deployments, in my view, are the crux of the matter.", "lesson": "Unidad 33", "level": "B2", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v02", "word": "rethink (n., v.)", "meaning": "replanteamiento; replantear (sustantivo: REthink; verbo: reTHINK)", "example": "We need a rethink of our selling methods.", "lesson": "Unidad 33", "level": "B2", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v03", "word": "to place emphasis on", "meaning": "poner énfasis en", "example": "In this release we placed emphasis on security.", "lesson": "Unidad 33", "level": "B2", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v04", "word": "to highlight", "meaning": "resaltar, destacar", "example": "I’d like to highlight the results of the last sprint.", "lesson": "Unidad 33", "level": "B1", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v05", "word": "highlighter", "meaning": "marcatextos, resaltador", "example": "She marked the key figures with a yellow highlighter.", "lesson": "Unidad 33", "level": "B1", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v06", "word": "to express", "meaning": "expresar", "example": "Descriptive gestures express ideas of size and shape.", "lesson": "Unidad 33", "level": "B1", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v07", "word": "to signify", "meaning": "señalar, indicar, significar", "example": "Counting gestures signify the different points of an argument.", "lesson": "Unidad 33", "level": "B2", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v08", "word": "to convey", "meaning": "transmitir (una idea o emoción)", "example": "Your tone of voice conveys how confident you are.", "lesson": "Unidad 33", "level": "B2", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v09", "word": "to point out", "meaning": "señalar, hacer notar", "example": "I’d particularly like to point out the delivery times.", "lesson": "Unidad 33", "level": "B1", "box": 0, "next": "2026-11-26"},
+    {"id": "u33-v10", "word": "key factor", "meaning": "factor clave", "example": "One of the key factors we need to consider is cost.", "lesson": "Unidad 33", "level": "B1", "box": 0, "next": "2026-11-26"}
+  ],
+  "subjects": [],
+  "tasks": [],
+  "days": []
+}

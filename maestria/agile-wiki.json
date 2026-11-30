@@ -1,0 +1,423 @@
+{
+ "items": [
+  {
+   "id": "ag-guia",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Agile: cómo estudiar este curso",
+   "tags": [
+    "agile",
+    "plan-de-estudio"
+   ],
+   "date": "2026-11-29",
+   "body": "## Plan en 5 sesiones (45–60 min)\n- **Sesión 1:** Tema 1 ¿Qué es Agile? + videos 01.01–01.03 → Test Tema 1\n- **Sesión 2:** Tema 2 Impacto de Agile + videos 02.01–02.04 → Test Tema 2\n- **Sesión 3:** Tema 3 Design Thinking + videos 03.01–03.03 → Test Tema 3\n- **Sesión 4:** Tema 4 Scrum (sin video, solo lectura) → Test Tema 4\n- **Sesión 5:** Repaso rápido → Test Final\n\n## Fechas\nLos 5 tests están abiertos desde el 2 nov 2026 y cierran el **5 sep 2027 a las 23:59**. Puedes repetirlos: cuenta la calificación más alta.\n\n## Método\nLee el apunte del tema, repasa el glosario y responde la autoevaluación sin mirar las respuestas.\n\nGuía completa con tablas: https://claude.ai/artifact/P89keYb8P7ZCfunQhVf5fV",
+   "apply": "Bloquear 5 ratos libres en el calendario, uno por sesión, y hacer el test justo al terminar cada tema."
+  },
+  {
+   "id": "ag-t1",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 1. ¿Qué es Agile?",
+   "tags": [
+    "agile",
+    "manifiesto"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nAgile **no es una metodología ni una moda**: es una mentalidad basada en **4 valores y 12 principios** para entregar valor al cliente pronto, de forma continua e incremental. Centro: **el cliente**. Pilares: **personas y cultura**. Base: **mejora continua**.\n\n## Por qué surge\n- El mercado pasó de predecible a cambiante; el cliente cambia de necesidades todo el tiempo.\n- Las empresas necesitan **adaptabilidad, atención continua y rapidez**.\n\n## Línea del tiempo\n- **1940:** Toyota crea el Lean Manufacturing (mejora continua).\n- **1984:** Toyota lo lleva a toda la empresa: Lean Management.\n- **1995:** crisis del software: proyectos de ~3.5 años y **90 % fracasaba**.\n- **Feb. 2001:** **17 programadores**, convocados por **Kent Beck**, firman el **Manifiesto Ágil** en **Utah**.\n\n## Los 4 valores (más lo de la izquierda que lo de la derecha)\n- **Individuos e interacciones** sobre procesos y herramientas (el más importante).\n- **Software funcionando** sobre documentación exhaustiva.\n- **Colaboración con el cliente** sobre negociación contractual.\n- **Respuesta ante el cambio** sobre seguir un plan.\n\nLo de la derecha sigue sirviendo (documentación, contratos), solo importa menos.\n\n## Los 12 principios (versión corta)\n- 1. Cliente satisfecho con entregas tempranas y continuas.\n- 2. Bienvenidos los cambios, incluso tarde.\n- 3. Entregas frecuentes (semanas, no meses).\n- 4. Negocio y desarrollo trabajan juntos a diario.\n- 5. Personas motivadas: entorno, apoyo y confianza.\n- 6. Conversación cara a cara.\n- 7. El software funcionando mide el progreso.\n- 8. Ritmo sostenible.\n- 9. Excelencia técnica y buen diseño.\n- 10. Simplicidad: maximizar el trabajo que no se hace.\n- 11. Equipos autoorganizados.\n- 12. Reflexión periódica para mejorar.\n\n## ¿Por qué Agile?\n- **8 características** de empresas ágiles (Spotify, Amazon, Apple, MÁSMÓVIL): customer centric, compromiso directivo, competencias (inteligencia emocional, autoliderazgo), inquietud del equipo, tecnología colaborativa, sin fórmulas fijas, las resistencias caen con la experiencia, roles facilitadores (Agile Coach, Scrum Master como líder servicial).\n- **5 razones:** cuesta menos, gestiona mejor el cambio, más motivación, más compromiso, producto más cercano a lo que quiere el cliente.\n- **A fondo:** video de la transformación ágil del banco ING Bélgica.\n\n## Autoevaluación\n- ¿Agile es una metodología? → No, una filosofía.\n- ¿Dónde y cuándo se firmó el Manifiesto? → Utah, febrero 2001.\n- ¿Quién convocó a los 17? → Kent Beck.\n- ¿Valor más importante? → Individuos e interacciones.\n- ¿Medida principal de progreso? → Software funcionando.",
+   "apply": "Al empezar un proyecto, preguntarme qué entrega pequeña puedo mostrarle al cliente en 2 semanas en vez de esperar al final."
+  },
+  {
+   "id": "ag-t2",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 2. El impacto de Agile: estrategia y estructura",
+   "tags": [
+    "agile",
+    "organización",
+    "estrategia"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nUna empresa es ágil solo si Agile llega a **todos sus niveles**. Este tema cubre dos: **estratégico** y **estructural**.\n\n## 3 características de una empresa Agile\n- **Orientación al cliente.**\n- **Time-to-market corto** (planificación casi semanal, estructuras flexibles, empleados informados).\n- **Conexión con el ecosistema** (alianzas con partners).\n\n## Nivel estratégico\n- De **capturar valor** para el accionista a **cocrear valor con y para el cliente**.\n- **Customer-centric:** el cliente (usuarios, empleados, accionistas, proveedores) en el centro de todas las decisiones. Ejemplo: Amazon.\n- **Value centered design:** la innovación va de valor, no de tecnología; busca una relación duradera y lealtad.\n\n## Nivel estructural\nCambian la **organización interna** (capas jerárquicas) y la **gobernanza** (cómo se decide).\n- **Tradicional:** pirámide vertical, top-down, silos, control, información mínima hacia abajo, presupuesto anual por departamento. Funciona en entornos estables.\n- **Agile:** pirámide invertida, red de equipos multifuncionales y autoorganizados, liderazgo compartido (coach), transparencia, priorización global por valor, presupuesto por sprints (1–4 semanas). Ideal en entornos **VUCA** (volátil, incierto, complejo, ambiguo).\n- **Financiación Agile:** flexible, responsable (financiar productos, no proyectos) y priorizada.\n\n## Ejemplos\n- **Spotify** (estructura): escuadrón, tribu, división, gremio. Ver caso aparte.\n- **BBVA** (gobernanza): SDA, priorización global trimestral. Ver caso aparte.\n- **A fondo:** video de la transformación Agile de **Bosch**.\n\n## Autoevaluación\n- ¿3 características de una empresa Agile? → Cliente, time-to-market corto, ecosistema.\n- ¿Qué significa VUCA? → Volátil, incierto, complejo, ambiguo.\n- ¿Qué dos cosas cambian en lo estructural? → Organización interna y gobernanza.\n- ¿Financiación Agile? → Flexible, responsable y priorizada.",
+   "apply": "Revisar si en mi trabajo las decisiones se toman por departamento (silos) o por valor al cliente, y proponer una priorización común."
+  },
+  {
+   "id": "ag-t3",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 3. Design Thinking",
+   "tags": [
+    "design-thinking",
+    "innovación"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nProceso **iterativo** para entender al usuario, cuestionar suposiciones y redefinir el problema. Une lo **deseable** para las personas, lo **técnicamente posible** y lo **viable** para el negocio.\n\n## Historia\n- **Herbert Simon** (Nobel de Economía), finales de los 60: introduce el término en *The Sciences of the Artificial*.\n- **Tim Brown** (Stanford, CEO de **IDEO**), 2008: lo populariza en Harvard Business Review con 5 etapas.\n\n## Las 6 fases del curso\n- 1. **Comprender:** definir el problema y su alcance. «La definición del problema es más importante que la solución».\n- 2. **Observar:** empatía con el usuario en su vida diaria.\n- 3. **Definir:** sintetizar y plantear el problema desde el cliente.\n- 4. **Idear:** la fase más creativa.\n- 5. **Prototipar:** rápido y barato.\n- 6. **Testear:** iterar con feedback.\n\nNo siempre son secuenciales. **Doble Diamante:** pensamiento **divergente** (abrir) y **convergente** (elegir); primero el problema correcto, luego la mejor solución.\n\n## 4 principios de diseño\nPersonas primero · comunicación visual e inclusiva · colaborar y cocrear · iterar.\n\n## Fase Comprender\n4 puntos: entender el reto, alinear objetivos, identificar implicados, entender segmentos de clientes.\n- **Reformulación del problema:** ciclos de recopilación → transformación → preparación.\n- **Investigación exploratoria:** campo preliminar.\n- **Desk Research:** fuentes secundarias, tendencias.\n- Herramientas: **mapa mental**, **mapa de contexto**, **mapa de stakeholders**.\n\n## Fase Observar\nResponde: ¿qué **dice**?, ¿cómo **actúa**?, ¿qué **piensa**?, ¿cómo **se siente**?\n- **Entrevistas:** pregunta por qué, sé específico, neutral, nada de sí/no, mejor en pareja.\n- **Safari:** vivir el servicio en su contexto; 5 pasos; 6–8 lugares.\n- **Shadowing:** seguir al usuario como una sombra; tipos **natural, controlado y participativo**.\n- **Focus group:** grupo con facilitador; rápido y barato.\n\n## Autoevaluación\n- ¿Quién popularizó Design Thinking? → Tim Brown (IDEO), 2008.\n- ¿Las 6 fases? → Comprender, Observar, Definir, Idear, Prototipar, Testear.\n- ¿Tipos de Shadowing? → Natural, controlado, participativo.",
+   "apply": "Antes de proponer una solución en el trabajo, hacer 3 entrevistas cortas a usuarios reales preguntando siempre por qué."
+  },
+  {
+   "id": "ag-t4",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 4. Scrum",
+   "tags": [
+    "scrum",
+    "agile"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nScrum es la **aplicación práctica de los principios ágiles**: marco ligero, fácil de entender, difícil de dominar. Nombre: la **melé del rugby**. Creador citado: **Jeff Sutherland** («el doble de éxito en la mitad de tiempo»). Se basa en el **control empírico**: iterativo e incremental.\n\n## 3 pilares\n**Transparencia · Inspección · Adaptación**\n\n## Sprint\nBloque fijo de **2 a 4 semanas** (lo común: **2**) que termina con una entrega de valor. Sin cambios que afecten al entregable; la calidad no baja.\n\n## 3 roles (equipo core ≤ 10 personas, 100 % dedicado)\n- **Product Owner:** voz del cliente; define y **prioriza** el Product Backlog; valida entregas. Es una sola persona.\n- **Scrum Master:** **servant leader**; elimina obstáculos, facilita ceremonias, protege al equipo.\n- **Scrum Team:** multifuncional y autoorganizado; decide cómo hacer el trabajo.\n\n## 5 ceremonias\n- **Sprint Planning:** qué y cómo; máx. **2 h por semana** de sprint (8 h si son 4 semanas). PO, SM, Team.\n- **Daily:** **15 min**, misma hora. ¿Qué hice ayer? ¿Qué haré hoy? ¿Qué bloqueos tengo? SM y Team.\n- **Sprint Review:** mostrar el incremento y recibir feedback; máx. **1 h por semana**. Incluye **stakeholders**.\n- **Sprint Refinement:** solo si hace falta; re-estimar y dividir **épicas**.\n- **Retrospective:** mejorar como equipo; máx. **1 h por semana**.\n\nMitos: el PO no decide solo qué entra (el equipo se compromete) y estima **todo el equipo**, no solo el líder.\n\n## 3 artefactos\n- **Product Backlog:** lista priorizada de todo el producto (PBIs como **user stories**). El **corazón de Scrum**; nunca está completo.\n- **Sprint Backlog:** lo elegido para el sprint + el plan; se estima en **puntos de esfuerzo relativo, no horas**.\n- **Burndown Chart:** X = días del sprint; Y = trabajo pendiente. Debajo de la línea ideal = vamos bien.\n\n## Ejemplos\nMonash Health (+46 % en atención y satisfacción), campaña de Obama 2012. A fondo: Harman International (MVP, ROI por usuario).\n\n## 8 ventajas\nCompromiso, autoorganización, menos bloqueos, mejor estimación, flexibilidad, menos riesgo, alineación con el cliente, menor time-to-market.\n\n## Autoevaluación\n- Sprint de 2 semanas: ¿máximo del Planning? → 4 horas.\n- ¿Quién prioriza el backlog? → Product Owner.\n- ¿Corazón de Scrum? → Product Backlog.\n- ¿Review vs. Retro? → Review = producto con cliente; Retro = forma de trabajar del equipo.",
+   "apply": "Organizar mi propio estudio en sprints de 2 semanas: backlog de temas, una mini daily conmigo mismo y una retro al cerrar cada sprint."
+  },
+  {
+   "id": "ag-repaso",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Agile: repaso rápido para el Test Final",
+   "tags": [
+    "agile",
+    "scrum",
+    "design-thinking",
+    "repaso"
+   ],
+   "date": "2026-11-29",
+   "body": "## Datos que más se preguntan\n- Manifiesto Ágil: feb. 2001, Utah, 17 programadores, Kent Beck; 4 valores + 12 principios.\n- Toyota: Lean Manufacturing 1940, Lean Management 1984.\n- Crisis 1995: proyectos de ~3.5 años, 90 % fracasaba.\n- Empresa Agile: cliente, time-to-market corto, ecosistema.\n- VUCA: volátil, incierto, complejo, ambiguo.\n- Spotify: escuadrón (≤ 8), tribu, división, gremio.\n- BBVA: piloto 2014, SDA 2016, priorización trimestral, 33 000 empleados en Agile (2019).\n- Design Thinking: Herbert Simon (60s) → Tim Brown, IDEO (2008); 6 fases; 4 principios.\n- Airbnb 2009: fotos profesionales → ingresos semanales x2.\n- Scrum: 3 pilares, 3 roles, 5 ceremonias, 3 artefactos; sprint 2–4 semanas; equipo ≤ 10.\n- Duraciones: Planning 2 h/semana · Daily 15 min · Review 1 h/semana · Retro 1 h/semana.\n\n## Confusiones típicas\n- **Agile vs. Scrum:** filosofía vs. marco concreto.\n- **PO vs. SM:** el PO decide *qué* (valor); el SM cuida *cómo* (proceso).\n- **Product vs. Sprint Backlog:** todo el producto vs. solo este sprint.\n- **Review vs. Retro:** producto con el cliente vs. el equipo.\n- **División vs. gremio:** misma especialidad con líder vs. comunidad abierta.\n- **Divergente vs. convergente:** abrir opciones vs. elegir.",
+   "apply": "Leerlo 10 minutos antes de cada test."
+  },
+  {
+   "id": "ag-c-spotify",
+   "type": "caso",
+   "subject": "agile",
+   "title": "Caso Spotify: modelo ágil de escuadrones y tribus",
+   "tags": [
+    "agile",
+    "organización",
+    "spotify"
+   ],
+   "date": "2026-11-29",
+   "body": "Adaptación propia de Scrum para organizar la estructura:\n- **Escuadrón (squad):** equipo de máximo 8 personas, autónomo y multifuncional, con una misión a largo plazo. Unidad básica.\n- **Tribu:** grupo de escuadrones con un mismo foco de negocio, en el mismo espacio físico. Matriz escuadrón × división.\n- **División (chapter):** personas de la misma especialidad, con un chapter-lead. Puedes cambiar de escuadrón sin cambiar de jefe.\n- **Gremio (guild):** comunidad abierta e informal de interés; puedes estar en varios.\n\nLa autonomía importa porque **motiva** y **acelera las decisiones**.",
+   "apply": "Identificar en mi organización quiénes serían un escuadrón (equipo de producto) y qué comunidades de práctica (gremios) faltan."
+  },
+  {
+   "id": "ag-c-bbva",
+   "type": "caso",
+   "subject": "agile",
+   "title": "Caso BBVA: priorización global con la SDA",
+   "tags": [
+    "agile",
+    "gobernanza",
+    "bbva"
+   ],
+   "date": "2026-11-29",
+   "body": "- **2014:** piloto con equipos Scrum para una app móvil.\n- **2016:** crea la **SDA (Single Development Agenda)**: una sola priorización de todos los proyectos del banco, con staffing según demanda.\n- **3 pasos:** ideación (objetivo, equipo, valor, entregables, costo y plazo) → priorización **trimestral** (valor y alineación con la estrategia, duplicidades, impacto de no hacerlo) → seguimiento periódico.\n- **2019:** más de 33 000 empleados en Agile; pasó de silos a recursos «líquidos».\n- Cambió presupuestos estáticos por área por una gestión global y dinámica de recursos.",
+   "apply": "Proponer una lista única y priorizada de iniciativas en mi área para evitar duplicidades entre equipos."
+  },
+  {
+   "id": "ag-c-airbnb",
+   "type": "caso",
+   "subject": "agile",
+   "title": "Caso Airbnb: Design Thinking que salvó la empresa",
+   "tags": [
+    "design-thinking",
+    "airbnb"
+   ],
+   "date": "2026-11-29",
+   "body": "En **2009** Airbnb estaba a punto de quebrar. En lugar de programar más, un cofundador fue a Nueva York, pasó tiempo con huéspedes y anfitriones y descubrió que las fotos de los alojamientos eran malas. Las cambió por fotos profesionales: en una semana se **duplicaron los ingresos semanales**.\n\nLección: el código no resuelve todo; hay que salir a hablar con los clientes. Hoy los nuevos empleados hacen un viaje en sus primeras semanas y documentan la experiencia.",
+   "apply": "Cuando un indicador no mejora, observar al usuario en su contexto antes de construir otra funcionalidad."
+  },
+  {
+   "id": "ag-g-manifiesto",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Manifiesto Ágil",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Documento firmado en Utah (feb. 2001) por 17 programadores convocados por Kent Beck: 4 valores y 12 principios."
+  },
+  {
+   "id": "ag-g-lean",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Lean",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Filosofía de mejora continua nacida en Toyota: Lean Manufacturing (1940) y Lean Management (1984)."
+  },
+  {
+   "id": "ag-g-vuca",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "VUCA",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Entorno volátil, incierto, complejo y ambiguo; donde Agile da ventaja frente a la estructura tradicional."
+  },
+  {
+   "id": "ag-g-customer-centric",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Customer-centric",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Empresa que pone al cliente en el centro de todas sus decisiones y su satisfacción como máxima prioridad."
+  },
+  {
+   "id": "ag-g-vcd",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Value centered design",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Diseño centrado en el valor: busca una relación duradera y lealtad del usuario, no solo cubrir necesidades."
+  },
+  {
+   "id": "ag-g-sda",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "SDA (Single Development Agenda)",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Modelo de BBVA (2016) para priorizar de forma global y trimestral todos los proyectos del banco."
+  },
+  {
+   "id": "ag-g-design-thinking",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Design Thinking",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Proceso iterativo y centrado en las personas para redefinir problemas y crear soluciones deseables, factibles y viables."
+  },
+  {
+   "id": "ag-g-doble-diamante",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Doble Diamante",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Representación de Design Thinking: pensamiento divergente y convergente, primero para el problema y luego para la solución."
+  },
+  {
+   "id": "ag-g-desk-research",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Desk Research",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Investigación secundaria con fuentes publicadas (webs, libros, artículos) para detectar tendencias."
+  },
+  {
+   "id": "ag-g-shadowing",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Shadowing",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Observar al usuario como una sombra mientras usa el producto, sin intervenir. Tipos: natural, controlado, participativo."
+  },
+  {
+   "id": "ag-g-safari",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Safari",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Técnica de observación: vivir el servicio en su contexto real para recoger la «verdad de la calle»."
+  },
+  {
+   "id": "ag-g-scrum",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Scrum",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Marco ágil para productos complejos: sprints, 3 roles, 5 ceremonias y 3 artefactos. Nombre tomado de la melé del rugby."
+  },
+  {
+   "id": "ag-g-sprint",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Sprint",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Bloque de tiempo fijo de 2 a 4 semanas al final del cual se entrega valor."
+  },
+  {
+   "id": "ag-g-po",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Product Owner",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Rol de Scrum que representa al cliente y prioriza el Product Backlog. Es una sola persona."
+  },
+  {
+   "id": "ag-g-sm",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Scrum Master",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Rol de Scrum que actúa como servant leader: elimina obstáculos y asegura que Scrum se aplique bien."
+  },
+  {
+   "id": "ag-g-pb",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Product Backlog",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Lista priorizada de todo lo que debe tener el producto; el corazón de Scrum."
+  },
+  {
+   "id": "ag-g-sb",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Sprint Backlog",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Elementos del Product Backlog elegidos para el sprint, estimados en puntos de esfuerzo relativo."
+  },
+  {
+   "id": "ag-g-burndown",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Burndown Chart",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Gráfica del trabajo pendiente del sprint: X = días, Y = trabajo comprometido."
+  },
+  {
+   "id": "ag-g-user-story",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "User story",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Descripción de una interacción del usuario con la solución; debe caber en un sprint."
+  },
+  {
+   "id": "ag-g-epica",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Épica",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "User story demasiado grande que se divide en otras más pequeñas, normalmente en el Refinement."
+  },
+  {
+   "id": "ag-g-mvp",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "MVP",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Producto mínimo viable: la versión más simple que permite validar una idea con usuarios reales."
+  }
+ ],
+ "vocab": [],
+ "subjects": [
+  {
+   "id": "agile",
+   "name": "Gestión de proyectos ágiles: Design Thinking y Scrum"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ag-test1",
+   "subject": "agile",
+   "text": "Test Tema 1. ¿Qué es Agile?",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-test2",
+   "subject": "agile",
+   "text": "Test Tema 2. El impacto de Agile",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-test3",
+   "subject": "agile",
+   "text": "Test Tema 3. Design Thinking",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-test4",
+   "subject": "agile",
+   "text": "Test Tema 4. Scrum: Overview",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-testF",
+   "subject": "agile",
+   "text": "Test Final - Gestión de Proyectos Ágiles",
+   "due": "2027-09-05",
+   "done": false
+  }
+ ],
+ "days": []
+}

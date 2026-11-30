@@ -1,0 +1,193 @@
+{
+ "items": [
+  {
+   "id": "u34-n1",
+   "type": "clase",
+   "title": "Unit 34: Adapt a talk for different audiences",
+   "tags": [
+    "presentaciones",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nAdaptar una charla según el público: definir, reformular, explicar, dar ejemplos y manejar la jerga y los acrónimos (Business English 7, Unidad 34).\n\n## Cuatro preguntas sobre el público\n- **Who is in the audience?** ¿Grupo homogéneo o mixto? ¿Expertos o legos (laypeople)?\n- **Why are they there?** ¿Obligatorio o voluntario?\n- **What do they know?** Cuánta jerga puedes usar y qué debes definir.\n- **What do they expect?** ¿Una conferencia (lecture) o algo práctico e interactivo (hands-on)?\n\n## Definir, reformular, explicar, dar ejemplos\n- **In other words, …** dices lo mismo más simple.\n- **To put this another way, …** reformulas una idea completa.\n- **Let me explain what I mean (by this).** anuncias una explicación.\n- **To give you an example, …** introduces un caso concreto.\n\n## Lingo y jargon\n- **Lingo**: lenguaje informal de un grupo o empresa.\n- **Jargon**: jerga técnica de una profesión.\n\n## Acrónimos\n- Se pronuncian como palabra: NATO, scuba, laser, Interpol, radar.\n- Abreviaturas letra por letra: CEO, ATM, WHO. ASAP se dice de las dos formas.\n\n## Tarea final\nToma una charla que diste y adáptala a otro público (tu departamento, el consejo directivo, una conferencia, periodistas). Presenta un punto clave de la versión nueva.\n\nListening 1: el audio no viene en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u34-g1",
+   "type": "gloss",
+   "title": "Frases para aclarar términos ante un público no experto",
+   "tags": [
+    "presentaciones",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Reformular\n- What is called a diff page; in other words, a page that shows the differences.\n- To put this another way, if your computer is slow, close some programs.\n\n## Explicar\n- Let me explain what I mean by this.\n\n## Dar ejemplos\n- To give you an example, let’s say you have $10,000 in a savings account.\n\n## Siglas\n- La primera vez, di qué significa: We use an API, in other words, a way for two systems to talk to each other."
+  }
+ ],
+ "vocab": [
+  {
+   "id": "u34-v01",
+   "word": "homogeneous",
+   "meaning": "homogéneo, parecido entre sí",
+   "example": "The audience was quite homogeneous: all of them were developers.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v02",
+   "word": "assumption",
+   "meaning": "suposición",
+   "example": "Don’t make assumptions about what your audience already knows.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v03",
+   "word": "jargon",
+   "meaning": "jerga técnica de una profesión",
+   "example": "Avoid jargon when you present to the sales team.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v04",
+   "word": "layperson",
+   "meaning": "persona no experta, lego (plural: laypeople)",
+   "example": "Explain it so that a layperson can understand it.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v05",
+   "word": "definition",
+   "meaning": "definición",
+   "example": "Give a short definition the first time you use a technical term.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v06",
+   "word": "to interact",
+   "meaning": "interactuar",
+   "example": "I want the audience to interact with the demo.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v07",
+   "word": "interactive",
+   "meaning": "interactivo",
+   "example": "We prepared an interactive workshop instead of a lecture.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v08",
+   "word": "voluntary",
+   "meaning": "voluntario, no obligatorio",
+   "example": "Attendance at the training session is voluntary.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v09",
+   "word": "lecture",
+   "meaning": "conferencia, clase expositiva",
+   "example": "Nobody wants a one-hour lecture on Friday afternoon.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v10",
+   "word": "hands-on",
+   "meaning": "práctico, de manos a la obra",
+   "example": "The session will be hands-on, so bring your laptop.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v11",
+   "word": "acute",
+   "meaning": "agudo (intenso y breve)",
+   "example": "Acute pain comes on and goes away quickly.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v12",
+   "word": "chronic",
+   "meaning": "crónico (que dura mucho tiempo)",
+   "example": "We have a chronic lack of testers in the team.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v13",
+   "word": "to edit",
+   "meaning": "editar, corregir un texto",
+   "example": "Please edit the document before you send it to the client.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v14",
+   "word": "to forego (forgo)",
+   "meaning": "renunciar a, privarse de",
+   "example": "We decided to forego the bonus to fund the new project.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v15",
+   "word": "to lock up (cash)",
+   "meaning": "inmovilizar (dinero)",
+   "example": "I don’t want my savings locked up for five years.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v16",
+   "word": "In other words, …",
+   "meaning": "en otras palabras",
+   "example": "We need to roll back; in other words, return to the previous version.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  }
+ ],
+ "subjects": [],
+ "tasks": [],
+ "days": []
+}

@@ -1,0 +1,3101 @@
+{
+ "items": [
+  {
+   "body": "Forma concisa de crear listas. Si hay más de un nivel de condiciones, usa un bucle normal.\n```python\npares = [n**2 for n in range(10) if n % 2 == 0]\nprint(pares)\n```",
+   "date": "2026-11-22",
+   "id": "s1",
+   "s": 1,
+   "tags": [
+    "python",
+    "fundamentos"
+   ],
+   "title": "Comprensión de listas en Python",
+   "type": "prog"
+  },
+  {
+   "body": "Mantiene tus cambios en el directorio de trabajo.\n```bash\ngit reset --soft HEAD~1\n```",
+   "date": "2026-11-20",
+   "id": "s2",
+   "s": 1,
+   "tags": [
+    "git",
+    "flujo"
+   ],
+   "title": "Git: deshacer el último commit",
+   "type": "prog"
+  },
+  {
+   "body": "**await** pausa la función hasta resolver la promesa. Para paralelo usa `Promise.all`.\n```javascript\nconst [u, p] = await Promise.all([getUser(), getOrders()]);\n```",
+   "date": "2026-11-18",
+   "id": "s3",
+   "s": 1,
+   "tags": [
+    "javascript",
+    "asincronía"
+   ],
+   "title": "Async/await en JavaScript",
+   "type": "prog"
+  },
+  {
+   "body": "- Present perfect: experiencia con relevancia actual.\n- Past simple: momento terminado.\nPendiente: 5 oraciones con *for* y *since*.",
+   "date": "2026-11-21",
+   "id": "s4",
+   "s": 1,
+   "tags": [
+    "gramática"
+   ],
+   "title": "Present perfect vs. past simple",
+   "type": "clase"
+  },
+  {
+   "channel": "Soy Dalto",
+   "date": "2026-11-22",
+   "glossary": [
+    [
+     "Imagen",
+     "Plantilla de solo lectura con la app y sus dependencias."
+    ],
+    [
+     "Contenedor",
+     "Instancia en ejecución de una imagen; es efímero."
+    ],
+    [
+     "Dockerfile",
+     "Archivo con las instrucciones para construir una imagen."
+    ],
+    [
+     "Capa",
+     "Cada instrucción del Dockerfile genera una; Docker las reutiliza como caché."
+    ],
+    [
+     "Registro",
+     "Servidor que almacena imágenes (Docker Hub, GHCR)."
+    ],
+    [
+     "Volumen",
+     "Almacenamiento persistente administrado por Docker."
+    ],
+    [
+     "Bind mount",
+     "Carpeta de tu equipo montada dentro del contenedor."
+    ],
+    [
+     "Red",
+     "Canal que conecta contenedores; en Compose se resuelven por nombre."
+    ],
+    [
+     "Compose",
+     "Herramienta para definir y levantar varios servicios con un YAML."
+    ],
+    [
+     "Tag",
+     "Etiqueta de versión de una imagen (app:1.0)."
+    ],
+    [
+     "Proxy inverso",
+     "Servidor que recibe el tráfico web y lo reenvía a tus contenedores."
+    ]
+   ],
+   "id": "curso-aYwcDTJdczQ",
+   "level": "Principiante a intermedio",
+   "modules": [
+    {
+     "aporte": "Qué problema resuelve: el clásico «en mi máquina funciona». Docker empaqueta la app con todo lo que necesita para correr igual en cualquier lugar. Al final del curso tendrás una app desplegada en un servidor con dominio y HTTPS.",
+     "cmds": "",
+     "notes": "Presentación del curso y de lo que vas a construir paso a paso.",
+     "s": 0,
+     "t": "Introducción",
+     "tips": "Sigue el curso con la terminal abierta y repite cada comando; verlo sin practicar casi no se fija."
+    },
+    {
+     "aporte": "Piezas: el cliente (comando docker), el daemon que ejecuta los contenedores y un registro de imágenes (Docker Hub). Una imagen son capas de solo lectura; el contenedor añade una capa de escritura temporal que se pierde al borrarlo.",
+     "cmds": "",
+     "notes": "Docker empaqueta una aplicación con sus dependencias en un contenedor. Imagen = plantilla de solo lectura; contenedor = instancia en ejecución. A diferencia de una máquina virtual, los contenedores comparten el kernel del host y arrancan en segundos.",
+     "pitfalls": "Docker no es una máquina virtual: un contenedor Linux necesita un kernel Linux. En Windows y macOS corre dentro de una VM ligera.",
+     "s": 78,
+     "t": "Entendiendo Docker",
+     "tips": "Piensa en la imagen como una clase y en el contenedor como un objeto creado a partir de ella."
+    },
+    {
+     "aporte": "En Linux instala Docker Engine; en Windows y macOS, Docker Desktop. Verifica con la versión y con la imagen de prueba hello-world.",
+     "cmds": "docker --version\ndocker run hello-world",
+     "notes": "Docker Desktop en Windows y macOS, Docker Engine en Linux. Después de instalar, verifica que todo responde.",
+     "pitfalls": "En Windows, si Docker Desktop no arranca, revisa que WSL 2 y la virtualización estén activos en la BIOS.",
+     "s": 612,
+     "t": "Instalación y Configuración",
+     "tips": "En Linux agrega tu usuario al grupo docker (sudo usermod -aG docker $USER) para no escribir sudo."
+    },
+    {
+     "aporte": "Una imagen se descarga con pull (o automáticamente con run). -d deja el contenedor en segundo plano y -p host:contenedor publica un puerto para entrar desde tu navegador.",
+     "cmds": "docker pull nginx\ndocker images\ndocker run -d -p 8080:80 --name web nginx\ndocker ps",
+     "notes": "Descargar imágenes y crear contenedores a partir de ellas. -d corre en segundo plano y -p publica un puerto (host:contenedor).",
+     "pitfalls": "Si el puerto ya está ocupado verás «port is already allocated»: cambia el número de la izquierda (el del host).",
+     "s": 1058,
+     "t": "Contenedores e Imagenes",
+     "tips": "Usa --name para identificar contenedores y --rm para que los temporales se borren al salir."
+    },
+    {
+     "aporte": "Ciclo de vida de un contenedor: crear, iniciar, detener, reiniciar, eliminar. docker ps muestra los que corren y docker ps -a, todos. exec permite entrar a uno en marcha.",
+     "cmds": "docker ps -a\ndocker stop web\ndocker start web\ndocker logs -f web\ndocker exec -it web sh\ndocker rm -f web",
+     "notes": "Ver, detener, reiniciar, leer logs, entrar a un contenedor y eliminarlo.",
+     "pitfalls": "docker stop envía SIGTERM y, si la app no responde en 10 s, la mata. docker rm -f borra sin pedir confirmación.",
+     "s": 1769,
+     "t": "Controlar Contenedores",
+     "tips": "docker logs -f --tail 100 nombre evita inundar la terminal con todo el historial."
+    },
+    {
+     "aporte": "Un Dockerfile es una receta: imagen base, directorio de trabajo, copiar archivos, instalar dependencias y comando de arranque. Cada instrucción crea una capa.",
+     "cmds": "# Dockerfile (ejemplo para Node)\n# FROM node:20-alpine\n# WORKDIR /app\n# COPY package*.json ./\n# RUN npm install\n# COPY . .\n# CMD [\"node\", \"index.js\"]\ndocker build -t mi-app .\ndocker run -p 3000:3000 mi-app",
+     "notes": "Un Dockerfile describe cómo construir tu imagen, capa por capa.",
+     "pitfalls": "No metas secretos (.env, claves) en la imagen: quedan guardados en sus capas.",
+     "s": 2547,
+     "t": "Crear imagenes propias",
+     "tips": "Las variantes -alpine o -slim pesan mucho menos. Copia primero package*.json y luego el resto para aprovechar el caché."
+    },
+    {
+     "aporte": "Una misma imagen puede correr en distintos entornos cambiando su configuración con variables de entorno, sin reconstruir nada.",
+     "cmds": "docker run -e PORT=4000 -p 4000:4000 mi-app\ndocker run --env-file .env mi-app",
+     "notes": "Cambia la configuración con variables de entorno al crear el contenedor, sin reconstruir la imagen.",
+     "pitfalls": "Las variables pasadas con -e se ven en docker inspect; para secretos reales usa Docker secrets o un gestor de secretos.",
+     "s": 3220,
+     "t": "Configurar app sin cambiar imagen",
+     "tips": "Sigue la idea de «12 factores»: el código es el mismo y la configuración vive en el entorno."
+    },
+    {
+     "aporte": "Reconstruir: docker build vuelve a ejecutar solo las capas que cambiaron. Por eso el orden de las instrucciones importa: lo que cambia menos va primero.",
+     "cmds": "docker build -t mi-app .\ndocker build --no-cache -t mi-app .",
+     "notes": "Tras cambiar el código hay que reconstruir la imagen. El orden de las instrucciones importa por el caché de capas: lo que cambia menos va primero.",
+     "pitfalls": "Escribir COPY . . antes de npm install rompe el caché en cada cambio de código y hace las builds lentas.",
+     "s": 3402,
+     "t": "Reconstrucción",
+     "tips": "Un cambio en una capa invalida esa capa y todas las siguientes; ponlo en mente al ordenar el Dockerfile."
+    },
+    {
+     "aporte": "Un bind mount enlaza una carpeta de tu equipo con una del contenedor, así editas el código y el contenedor lo ve al instante. .dockerignore evita copiar node_modules, .git y archivos pesados.",
+     "cmds": "docker run -v \"$(pwd)\":/app -p 3000:3000 mi-app",
+     "notes": "Para desarrollar sin reconstruir cada vez, monta tu carpeta dentro del contenedor (bind mount). Usa .dockerignore para excluir node_modules y similares.",
+     "pitfalls": "En Linux los archivos creados dentro del contenedor pueden quedar como root en tu carpeta, y el node_modules del host puede pisar el del contenedor.",
+     "s": 3775,
+     "t": "Editar contenido del proyecto",
+     "tips": "En desarrollo combina bind mount con recarga automática (nodemon, hot reload)."
+    },
+    {
+     "aporte": "Un contenedor es efímero: sus datos mueren con él. Un volumen es almacenamiento administrado por Docker que sobrevive y se puede compartir entre contenedores.",
+     "cmds": "docker volume create datos\ndocker run -v datos:/data mi-app\ndocker volume ls\ndocker volume inspect datos",
+     "notes": "Los datos de un contenedor se pierden al eliminarlo; un volumen los conserva fuera del contenedor.",
+     "pitfalls": "docker rm no borra volúmenes, pero docker compose down -v sí. Respalda antes.",
+     "s": 4357,
+     "t": "Volúmenes",
+     "tips": "Volúmenes con nombre para datos de producción; bind mounts para desarrollo."
+    },
+    {
+     "aporte": "Una base de datos en contenedor necesita tres cosas: variables de entorno para credenciales iniciales, un volumen para persistir y, si hace falta, un puerto publicado.",
+     "cmds": "docker run -d --name db -e POSTGRES_PASSWORD=secreto -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:16\ndocker exec -it db psql -U postgres",
+     "notes": "Una base de datos en contenedor necesita variables de entorno y un volumen para no perder información (ejemplo con Postgres).",
+     "pitfalls": "Cambiar POSTGRES_PASSWORD con un volumen ya inicializado no tiene efecto: esas variables solo se leen la primera vez.",
+     "s": 5202,
+     "t": "Bases de datos",
+     "tips": "Fija la versión de la imagen (postgres:16) y no publiques el puerto de la base de datos a internet; entre contenedores basta la red interna."
+    },
+    {
+     "aporte": "Compose define todo el sistema en un archivo YAML: servicios, redes y volúmenes. Los servicios se ven entre sí por su nombre (la app usa db como host, no localhost).",
+     "cmds": "docker compose up -d\ndocker compose ps\ndocker compose logs -f\ndocker compose down\n# docker-compose.yml mínimo\n# services:\n#   app:\n#     build: .\n#     ports: [\"3000:3000\"]\n#     depends_on: [db]\n#   db:\n#     image: postgres:16\n#     volumes: [pgdata:/var/lib/postgresql/data]\n# volumes:\n#   pgdata:",
+     "notes": "Describe varios servicios (app, base de datos, redes, volúmenes) en un docker-compose.yml y levántalos juntos.",
+     "pitfalls": "depends_on espera a que el contenedor arranque, no a que la base de datos esté lista: usa healthcheck con condition: service_healthy.",
+     "s": 5824,
+     "t": "Docker Compose",
+     "tips": "Usa up -d --build para reconstruir al levantar y logs -f para ver todos los servicios."
+    },
+    {
+     "aporte": "Aprender a diagnosticar es tan importante como crear. Orden recomendado: logs, inspect, exec, reiniciar y, al final, reconstruir.",
+     "cmds": "docker logs nombre\ndocker inspect nombre\ndocker exec -it nombre sh\ndocker compose down\ndocker compose up -d --build",
+     "notes": "Practicar el diagnóstico cuando algo falla: logs, inspección y reinicio limpio.",
+     "pitfalls": "Si un contenedor sale al instante (Exited 1) suele ser un error de la app: lee docker logs antes de reinstalar nada.",
+     "s": 6496,
+     "t": "Romper y Arreglar",
+     "tips": "Compara el comportamiento con y sin volumen para aislar si el problema son los datos o la imagen."
+    },
+    {
+     "aporte": "Docker Hub es el registro público por defecto. Etiquetar con tag (usuario/app:versión) y push permite descargar la misma imagen en cualquier servidor.",
+     "cmds": "docker login\ndocker tag mi-app usuario/mi-app:1.0\ndocker push usuario/mi-app:1.0",
+     "notes": "Etiqueta tu imagen con tu usuario y súbela para poder descargarla desde cualquier servidor.",
+     "pitfalls": "No subas imágenes con secretos. Inicia sesión con un token de acceso, no con tu contraseña.",
+     "s": 6820,
+     "t": "Subir imagen a Docker Hub",
+     "tips": "Etiqueta versiones concretas (1.0, 1.1) además de latest y usa repositorios privados para código propio."
+    },
+    {
+     "aporte": "Un VPS es un servidor Linux remoto. Flujo: entrar por SSH, instalar Docker, descargar tu imagen y correrla con reinicio automático.",
+     "cmds": "ssh usuario@IP_DEL_VPS\ndocker pull usuario/mi-app:1.0\ndocker run -d --restart unless-stopped -p 80:3000 usuario/mi-app:1.0",
+     "notes": "Conéctate por SSH al servidor, instala Docker, descarga tu imagen y córrela. Recuerda abrir el puerto en el firewall.",
+     "pitfalls": "Cada puerto que publiques con -p queda expuesto si el firewall lo permite; abre solo lo necesario.",
+     "s": 7258,
+     "t": "Levantar un Docker en un VPS",
+     "tips": "Crea un usuario sin privilegios, usa llaves SSH y activa el firewall (ufw allow 22, 80 y 443)."
+    },
+    {
+     "aporte": "Registro DNS tipo A (IPv4) o AAAA (IPv6) apuntando a la IP del servidor; la propagación puede tardar. Un proxy inverso (Caddy, Traefik o Nginx Proxy Manager) recibe 80/443, obtiene certificados de Let's Encrypt solos y reenvía a tu app.",
+     "cmds": "# Caddyfile (proxy inverso con HTTPS automático)\n# midominio.com {\n#   reverse_proxy app:3000\n# }",
+     "notes": "Apunta el dominio al servidor con un registro DNS tipo A y pon un proxy inverso que gestione el certificado HTTPS.",
+     "pitfalls": "Si el puerto 80 está bloqueado, falla la validación del certificado. Let's Encrypt también tiene límites de emisión por dominio.",
+     "s": 8046,
+     "t": "Publicar con DOMINIO y HTTPS",
+     "tips": "Caddy es de lo más simple: con un Caddyfile de tres líneas ya tienes HTTPS automático."
+    },
+    {
+     "aporte": "Los volúmenes no se respaldan solos. Se monta el volumen en un contenedor temporal y se empaqueta en un tar; para restaurar se hace al revés.",
+     "cmds": "docker run --rm -v datos:/datos -v \"$(pwd)\":/backup alpine tar czf /backup/datos.tar.gz -C /datos .\ndocker run --rm -v datos:/datos -v \"$(pwd)\":/backup alpine tar xzf /backup/datos.tar.gz -C /datos\n# Volcado lógico de una base Postgres\ndocker exec db pg_dump -U postgres nombre > respaldo.sql",
+     "notes": "Respalda el contenido de un volumen en un archivo y restáuralo cuando haga falta.",
+     "pitfalls": "Para bases de datos es más seguro un volcado lógico (pg_dump) que copiar archivos con el servicio en marcha.",
+     "s": 8708,
+     "t": "Backups y Restauración",
+     "tips": "Automatiza con cron, guarda copias fuera del servidor y prueba restaurar de verdad al menos una vez."
+    },
+    {
+     "aporte": "Con el uso se acumulan contenedores detenidos, imágenes antiguas, redes y caché de build. prune los limpia.",
+     "cmds": "docker system df\ndocker container prune\ndocker image prune -a\ndocker system prune",
+     "notes": "Libera espacio eliminando recursos sin usar. Cuidado: prune de volúmenes borra datos.",
+     "pitfalls": "system prune --volumes y volume prune borran datos de volúmenes sin uso: confirma antes de ejecutarlos.",
+     "s": 9108,
+     "t": "Docker Prune",
+     "tips": "docker system df muestra qué ocupa espacio antes de borrar nada."
+    },
+    {
+     "aporte": "Actualizar es traer una imagen nueva y recrear el contenedor. Con Compose: pull y up -d.",
+     "cmds": "docker pull imagen:tag\ndocker compose pull\ndocker compose up -d",
+     "notes": "Usa etiquetas de versión concretas en lugar de latest en producción y actualiza de forma controlada.",
+     "pitfalls": "latest cambia sin avisar. Subir de versión mayor una base de datos (por ejemplo Postgres 15 a 16) exige migrar los datos.",
+     "s": 9736,
+     "t": "Actualizaciones y Versiones",
+     "tips": "Fija versiones (o digest), lee el changelog, prueba en local y conserva la imagen anterior para poder volver atrás (rollback)."
+    },
+    {
+     "aporte": "Flujo completo: Dockerfile, build, run o Compose, push al registro y pull en el servidor. Después del curso, el siguiente paso natural es automatizarlo con CI/CD.",
+     "cmds": "",
+     "notes": "Flujo completo: Dockerfile, build, push, pull y run o Compose. Siguientes pasos sugeridos: redes, multi-stage builds y healthchecks.",
+     "s": 10032,
+     "t": "Repaso final y como seguir aprendiendo",
+     "tips": "Guarda tu propia hoja de comandos y tu docker-compose.yml base para reutilizarlos en proyectos nuevos."
+    }
+   ],
+   "nextSteps": [
+    "Multi-stage builds para imágenes más pequeñas y seguras",
+    "Healthchecks y redes personalizadas",
+    "Gestión de secretos (Docker secrets o un gestor externo)",
+    "CI/CD: que GitHub Actions construya y suba la imagen en cada push",
+    "Escaneo de vulnerabilidades de imágenes (Docker Scout, Trivy)",
+    "Kubernetes o Swarm cuando necesites varios servidores"
+   ],
+   "outcomes": [
+    "Explicar qué es una imagen, un contenedor y un volumen",
+    "Escribir un Dockerfile y construir tu propia imagen",
+    "Levantar app y base de datos juntas con Docker Compose",
+    "Publicar una imagen en Docker Hub y desplegarla en un VPS",
+    "Poner dominio y HTTPS, respaldar y mantener el servidor"
+   ],
+   "prereqs": [
+    "Usar una terminal básica (cd, ls, editar archivos)",
+    "Una app sencilla (por ejemplo Node.js) para dockerizar",
+    "Opcional: un VPS y un dominio para el último tramo"
+   ],
+   "source": "Los títulos y tiempos de cada módulo vienen de los capítulos publicados en la descripción del video. Lo marcado como «Aporte» (explicaciones, consejos, errores comunes, glosario, siguientes pasos) y los comandos son conocimiento general de Docker añadido por Claude: no es transcripción ni afirma que se diga en el video.",
+   "summary": "Curso de cero a producción: entender qué son imágenes y contenedores, crear tus propias imágenes con Dockerfile, persistir datos con volúmenes, correr bases de datos, orquestar con Docker Compose, publicar en Docker Hub, desplegar en un VPS con dominio y HTTPS, y mantener todo con backups, limpieza y actualizaciones.",
+   "tags": [
+    "docker",
+    "contenedores",
+    "devops",
+    "curso"
+   ],
+   "tech": "Docker",
+   "title": "Curso de DOCKER desde CERO (Completo)",
+   "type": "curso",
+   "url": "https://www.youtube.com/watch?v=aYwcDTJdczQ",
+   "yt": "aYwcDTJdczQ"
+  },
+  {
+   "id": "u29-n1",
+   "type": "clase",
+   "title": "Unit 29: Discuss ways to reduce risk",
+   "tags": [
+    "riesgos",
+    "business-english",
+    "vocabulario"
+   ],
+   "date": "2026-11-22",
+   "body": "## Objetivo\nConversar sobre formas de reducir riesgos (Business English 7, Unidad 29).\n\n## Warm-up: activos en riesgo\nEl diagrama del PDF parte de **RISKS** y lo divide en tres tipos de activos (assets): **Financial**, **Human** y **Physical**. Las cajas vacías son para tus propios ejemplos.\n\n## Lo esencial de la unidad\n- Un riesgo se mide por su **likelihood** (probabilidad) y la **severity** de sus consecuencias.\n- Hay verbos que se combinan con *risk*: pose, run, weigh, spread, assess, avoid, balance, carry, eliminate, face, identify, involve, minimize.\n- Cinco técnicas de gestión: Avoid, Transfer, Control, Accept, Diversify.\n\n## Tarea final\nSafety concerns: lista de dos o tres riesgos de seguridad de tu trabajo, con nivel (low, medium, high) y cómo evitarlos, eliminarlos o reducirlos. Ningún riesgo se «acepta».\n\nFrase de apoyo: *If it can be avoided, avoid it; if it cannot, reduce it.* (mía, no del PDF)"
+  },
+  {
+   "id": "u29-n2",
+   "type": "clase",
+   "title": "Verbos que van con risk (Unit 29)",
+   "tags": [
+    "riesgos",
+    "gramática",
+    "business-english"
+   ],
+   "date": "2026-11-22",
+   "body": "## Ejemplos del PDF\n- **to pose a risk**: representar un riesgo\n- **to run the risk of**: correr el riesgo de (+ verbo con -ing)\n- **to weigh the risk**: sopesar el riesgo\n- **to spread the risk**: repartir el riesgo\n\n## Banco de palabras\nassess, avoid, balance, carry, eliminate, face, identify, involve, minimize\n\n## Mi clasificación propuesta\nEl PDF deja dos filas con espacios en blanco: *Describing risk* y *Managing risk*. No trae las respuestas, así que esta es mi propuesta; confírmala con tu clase.\n- Describing risk: carry, face, involve (y pose, run, de los ejemplos)\n- Managing risk: assess, avoid, balance, eliminate, identify, minimize (y weigh, spread, de los ejemplos)\n\n## Ejemplos\n- Every new project **carries** some risk.\n- Small companies **face** many financial risks.\n- Working at heights **involves** serious risks.\n- First we **identify** and **assess** the risk.\n- We **balance** the risk against the benefit.\n- We try to **avoid**, **minimize** or **eliminate** it."
+  },
+  {
+   "id": "u29-n3",
+   "type": "clase",
+   "title": "Matriz de riesgo y técnicas de gestión (Unit 29)",
+   "tags": [
+    "riesgos",
+    "business-english"
+   ],
+   "date": "2026-11-22",
+   "body": "## Matriz de riesgo\nEje vertical: *Likelihood* (Probable, Possible, Improbable). Eje horizontal: *Severity of consequences* (Minor, Moderate, Major).\n- Probable: Minor = medium risk, Moderate = high risk, Major = high risk\n- Possible: Minor = low risk, Moderate = medium risk, Major = high risk\n- Improbable: Minor = low risk, Moderate = low risk, Major = medium risk\n\n## Áreas del PDF para evaluar\nnatural disasters, major projects, supply chain, information / computer systems, company finance / capital, major accidents / incidents, employee health and safety, markets / competition, politics / economy.\n\n## Técnicas de gestión de riesgos\nPalabras: Avoid, Transfer, Control, Accept, Diversify. Respuestas deducidas de las definiciones:\n- (1) **Accept**: decidir no gestionar riesgos demasiado pequeños o demasiado grandes\n- (2) **Transfer**: distribuir o compartir el riesgo con terceros (por ejemplo, aseguradoras)\n- (3) **Avoid**: no participar en actividades innecesariamente riesgosas\n- (4) **Control**: reducir la probabilidad o el impacto negativo de un riesgo\n- (5) **Diversify**: repartir el riesgo entre numerosos activos o procesos"
+  },
+  {
+   "id": "u29-n4",
+   "type": "clase",
+   "title": "Práctica oral: Safety concerns",
+   "tags": [
+    "speaking",
+    "riesgos"
+   ],
+   "date": "2026-11-22",
+   "body": "## La tarea\nHubo muchos accidentes y lesiones en tu lugar de trabajo y en toda la empresa el año pasado. La dirección introducirá una nueva política de seguridad. Para ayudar con su implementación te piden:\n- Hacer una lista de dos o tres riesgos de seguridad donde trabajas\n- Asignar un nivel de riesgo a cada uno (low, medium o high)\n- Decidir cuáles se pueden evitar o eliminar (ningún riesgo será «accepted»)\n- Sugerir formas de reducir los de nivel medio a alto\n\n## Plantilla\nEdítala con tus casos reales; los corchetes son para completar.\n- Risk 1: [describe] | Level: [low / medium / high] | Action: [avoid / eliminate / reduce by...]\n- Risk 2: [describe] | Level: [low / medium / high] | Action: [avoid / eliminate / reduce by...]\n- Risk 3: [describe] | Level: [low / medium / high] | Action: [avoid / eliminate / reduce by...]\n\n## Frases útiles\n- One safety risk in my workplace is...\n- I would rate it as high because it is probable and the consequences could be major.\n- This risk can be eliminated by...\n- To reduce it, we could...\n- Because no risks will be accepted, we need to..."
+  },
+  {
+   "id": "u31-n1",
+   "type": "clase",
+   "title": "Unit 31: Describe information security risks and best practices",
+   "tags": [
+    "seguridad",
+    "business-english",
+    "vocabulario"
+   ],
+   "date": "2026-11-22",
+   "body": "## Objetivo\nDescribir riesgos de seguridad de la información y buenas prácticas (Business English 7, Unidad 31).\n\n## Amenazas\n- **hacking**: usar una computadora para acceder sin autorización a datos de otra computadora o sistema.\n- **phishing**: correos falsos y sitios fraudulentos para engañar a alguien y obtener datos personales (tarjetas, cuentas bancarias).\n- **skimming**: copia ilegal de la información de una tarjeta de crédito o débito.\n- **malware**: cualquier software malicioso (spyware, troyanos, virus, gusanos) usado para interrumpir equipos, robar información sensible o entrar a redes privadas.\n\n## Riesgos: ¿estamos invitando problemas?\n- Robo o pérdida de PCs, laptops, móviles y archivos en papel\n- Manejo o almacenamiento inseguro de datos personales y sensibles\n- Uso de software desconocido, riesgoso o falsificado (counterfeit)\n- Eliminación o reutilización insegura de documentos y dispositivos de almacenamiento\n- Contraseñas comprometidas\n- Parches y actualizaciones sin instalar\n- Computadoras infectadas con virus\n- Fallas en software y aplicaciones propietarias\n\n## Anécdotas del warm-up\n- Una computadora comprada a una empresa tenía el disco duro sin borrar: miles de documentos confidenciales y números de seguro social.\n- Un doctor comprometió su usuario y contraseña al responder un spam; la cuenta tenía datos médicos de cientos de pacientes.\n\n## Tarea final\nComo parte de una campaña de concientización, el CISO pide: identificar los mayores factores de riesgo de tu departamento, sugerir cómo pueden ayudar los empleados a gestionarlos y dar ejemplos de brechas de seguridad reales. Prepárate para presentarlo.\n\nFrase clave: *An ounce of prevention is worth a pound of cure.*"
+  },
+  {
+   "id": "u31-n2",
+   "type": "clase",
+   "title": "Prefijos de negación (Unit 31)",
+   "tags": [
+    "gramática",
+    "vocabulario",
+    "business-english"
+   ],
+   "date": "2026-11-22",
+   "body": "## Prefijos de negación\n- **anti-**: antibacterial, antivirus, anticlockwise (UK)\n- **counter-**: counteract, counteroffer, counterclockwise (US)\n- **dis-**: disable, dishonest, disadvantage\n- **il-**: illegal, illegitimate, illicit\n- **im-**: immeasurable, impractical, improper\n- **in-**: ineffective, inefficient, insecure\n- **ir-**: irreparable, irreplaceable, irresponsible\n- **non-**: noncompliance, nonessential, nonexistent\n- **un-**: undetected, unencrypted, unstable\n\n## Práctica (completar con el prefijo correcto)\nRespuestas propuestas, confírmalas con tu clase:\n- (1) Improper\n- (2) irreparable\n- (3) undetected\n- (4) antivirus\n- (5) counteract\n- (6) ineffective\n- (7) nonexistent\n\nTexto completo: *Improper computer maintenance may leave systems vulnerable to attack. Viruses and other malware can cause irreparable damage. Some malicious programs can go undetected, logging keystrokes and stealing data. Even if antivirus software is installed, it cannot counteract the latest threats if it is not kept up-to-date, and it can be almost as ineffective as if it were nonexistent.*\n\nRegla práctica: l delante de l (illegal), m o p delante de im- (impractical), r delante de ir- (irreparable)."
+  },
+  {
+   "id": "u31-n3",
+   "type": "clase",
+   "title": "Práctica oral: riesgos de seguridad en mi equipo",
+   "tags": [
+    "speaking",
+    "seguridad"
+   ],
+   "date": "2026-11-22",
+   "body": "## Borrador para presentar\nEdítalo con tu caso real; los corchetes son para completar.\n\n\"The biggest risk in my team is [compromised passwords]. Sometimes people reuse the same password or share credentials in chat.\"\n\n\"One way employees can help manage this risk is by [using a password manager] and by [installing security patches on time].\"\n\n\"A well-known example of a security breach is [your example].\"\n\n## Frases útiles\n- The biggest risk factor in my department is...\n- One way to manage this risk is...\n- Employees can help by...\n- For example, ... (a real case)\n- Prevention is better than cure.\n\n## Vocabulario para usar\nphishing, malware, sensitive information, unauthorized access, to compromise, to dispose of, patch, flaw."
+  },
+  {
+   "id": "u32-n1",
+   "type": "clase",
+   "title": "Unit 32: Present the topic(s) of a presentation",
+   "tags": [
+    "presentaciones",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-24",
+   "body": "## Objetivo\nAbrir una presentación: saludar, presentarte, dar contexto, anunciar el propósito, esquematizar y pasar de un punto al siguiente (Business English 7, Unidad 32).\n\n## Estructura de una buena apertura\n- **Start signal**: Good morning / afternoon / evening. Welcome, everyone.\n- **Self-introduction**: My name’s …, and I’m … / For those of you who don’t know me, I’m …\n- **Context**: As you may know, … / As I am sure you are aware, …\n- **Purpose**: The purpose of my presentation is to propose … / I’m here today to introduce …\n- **Outline**: First, … Then, … And finally, … / I’ll start by … After that, I’ll go on to … I’ll wrap things up by …\n- **Transition**: That brings us to … / Let’s begin, then, with a look at …\n\n## Regla útil\nDespués de **by** y de **go on to** va el verbo con **-ing**: I’ll start by explaining…, I’ll wrap things up by giving examples… Cada punto del esquema mantiene la misma forma.\n\n## Transiciones del PDF\n- So, that brings us to my first question.\n- Are there any questions before I move on?\n- Now that we’ve established…, I’d like to move on to my second question.\n- That takes us to the next part of my presentation: …\n\n## Ejercicio final\nOrdenar quince fragmentos en una introducción completa: saludo, agradecimiento, contexto, propósito, esquema en tres partes. Mi orden propuesto está en la clase guiada; confírmalo con tu clase.\n\nOnline Practice: vacío en el PDF."
+  },
+  {
+   "id": "u32-g1",
+   "type": "gloss",
+   "title": "Frases para abrir y estructurar una presentación",
+   "tags": [
+    "presentaciones",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-24",
+   "body": "## Abrir\n- Good morning, everyone. Thank you very much for coming today.\n- As you know, I’ve been asked to … \n- The purpose of my presentation is to share some of my findings and to discuss …\n\n## Esquema\n- I will begin by giving examples of …\n- Secondly, I want to go over …\n- Finally, I would like to wrap up by talking about …\n\n## Transiciones\n- That brings us to …\n- Let’s begin, then, with a look at …\n- Are there any questions before I move on?\n- Now that we’ve established that …, I’d like to move on to …\n- That takes us to the next part of my presentation: …"
+  },
+  {
+   "id": "u33-n1",
+   "type": "clase",
+   "title": "Unit 33: Present key points in a presentation",
+   "tags": [
+    "presentaciones",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-26",
+   "body": "## Objetivo\nPresentar los puntos clave de una presentación: introducirlos, llegar al punto principal, enfatizar y apoyarte con gestos (Business English 7, Unidad 33).\n\n## Introducir un punto clave\n- Where / How / When / What / Why …? (abrir con una pregunta)\n- A critical aspect of this is …\n- One of the key factors we need to consider is …\n\n## Llegar al punto principal\n- What I believe / recommend / suggest / propose is …\n- And here we come to the main point …\n- This, in my view, is the crux of the matter.\n\n## Enfatizar y resaltar\n- In particular, …\n- It’s especially important that …\n- I’d particularly like to point out …\n- In particular, we should focus on …\n- There are a couple of points I’d like to emphasize here …\n\n## Gestos\n- **Descriptive**: expresan tamaño, forma, lugar o movimiento.\n- **Emphatic**: refuerzan una idea.\n- **Counting**: marcan los puntos de un argumento o los pasos de un procedimiento.\n- **Attitude**: transmiten lo que siente quien habla.\n\n## Tarea final\nPiensa en un cambio reciente o próximo en tu trabajo. Haz un esquema con tres puntos clave y, para cada uno, dos o tres datos en los que pondrás énfasis. Practícalo con un compañero.\n\nListening 1: el audio no viene en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u33-g1",
+   "type": "gloss",
+   "title": "Frases para destacar puntos clave en una presentación",
+   "tags": [
+    "presentaciones",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-26",
+   "body": "## Para introducir un punto\n- One of the key factors we need to consider is cost.\n- A critical aspect of this is security.\n- How can we reduce errors in production?\n\n## Para el punto principal\n- What I recommend is a rethink of our process.\n- And here we come to the main point: the deadline.\n- This, in my view, is the crux of the matter.\n\n## Para enfatizar\n- In particular, sales in Mexico were extremely good.\n- It’s especially important that we meet the deadline.\n- I’d particularly like to point out the delivery times.\n- There are a couple of points I’d like to emphasize here.\n\n## Gramática\n- What I recommend **is** to… / What I recommend **is** that we…\n- In particular, we should focus **on** improving quality (on + -ing)."
+  },
+  {
+   "id": "u34-n1",
+   "type": "clase",
+   "title": "Unit 34: Adapt a talk for different audiences",
+   "tags": [
+    "presentaciones",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nAdaptar una charla según el público: definir, reformular, explicar, dar ejemplos y manejar la jerga y los acrónimos (Business English 7, Unidad 34).\n\n## Cuatro preguntas sobre el público\n- **Who is in the audience?** ¿Grupo homogéneo o mixto? ¿Expertos o legos (laypeople)?\n- **Why are they there?** ¿Obligatorio o voluntario?\n- **What do they know?** Cuánta jerga puedes usar y qué debes definir.\n- **What do they expect?** ¿Una conferencia (lecture) o algo práctico e interactivo (hands-on)?\n\n## Definir, reformular, explicar, dar ejemplos\n- **In other words, …** dices lo mismo más simple.\n- **To put this another way, …** reformulas una idea completa.\n- **Let me explain what I mean (by this).** anuncias una explicación.\n- **To give you an example, …** introduces un caso concreto.\n\n## Lingo y jargon\n- **Lingo**: lenguaje informal de un grupo o empresa.\n- **Jargon**: jerga técnica de una profesión.\n\n## Acrónimos\n- Se pronuncian como palabra: NATO, scuba, laser, Interpol, radar.\n- Abreviaturas letra por letra: CEO, ATM, WHO. ASAP se dice de las dos formas.\n\n## Tarea final\nToma una charla que diste y adáptala a otro público (tu departamento, el consejo directivo, una conferencia, periodistas). Presenta un punto clave de la versión nueva.\n\nListening 1: el audio no viene en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u34-g1",
+   "type": "gloss",
+   "title": "Frases para aclarar términos ante un público no experto",
+   "tags": [
+    "presentaciones",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Reformular\n- What is called a diff page; in other words, a page that shows the differences.\n- To put this another way, if your computer is slow, close some programs.\n\n## Explicar\n- Let me explain what I mean by this.\n\n## Dar ejemplos\n- To give you an example, let’s say you have $10,000 in a savings account.\n\n## Siglas\n- La primera vez, di qué significa: We use an API, in other words, a way for two systems to talk to each other."
+  },
+  {
+   "id": "u35-n1",
+   "type": "clase",
+   "title": "Unit 35: Take part in a Q&A session",
+   "tags": [
+    "presentaciones",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nManejar la ronda de preguntas después de una presentación (Business English 7, Unidad 35).\n\n## Siete técnicas para mantener el control\n- **Invite questions**: Are there any questions? / If you’d like to ask any questions, …\n- **Acknowledge**: That’s a good question. / Thanks for asking that.\n- **Understand**: Can you explain what you mean by …? / I’m not sure I understood your question …\n- **Restate**: So, what you’re asking is … / In other words, you’d like to know …\n- **Refer back**: As I mentioned earlier, … / This goes back to what I said before …\n- **Evade**: Interesting point. What do you think? / I’m afraid I’m not the right person to ask about that.\n- **Check answer**: Did that answer your question? / I hope that answers your question.\n\n## Reporting questions (en el momento)\n- You asked / You are asking / You’d like to know / Your question was …\n- Orden de afirmación: When will the campaign start? → when the campaign will start.\n- Sí o no → **whether** (o if): Has the study been done? → whether the study has been completed.\n- Entradas útiles: In case you couldn’t hear, … / If I understand you correctly, … / I’m sorry, I didn’t quite hear that.\n\n## Usos de to keep (respuestas propuestas)\nkeep an appointment, keep someone waiting, keep your word, keep going, keep a secret, keep an eye on, keep track of, keep a record of.\n\n## Tarea final\nPrepara de nuevo una presentación reciente: anticipa qué preguntas hará el público y cómo las manejarás.\n\nOnline Practice: vacío en el PDF."
+  },
+  {
+   "id": "u35-g1",
+   "type": "gloss",
+   "title": "Frases para la ronda de preguntas (Q&A)",
+   "tags": [
+    "presentaciones",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Abrir y reconocer\n- If you’d like to ask any questions, … Yes!\n- I’m glad you asked that. / That’s a good question.\n\n## Confirmar y reformular\n- I’m sorry, I didn’t quite hear that. You’re asking whether …?\n- If I understand you correctly, you’re asking why …\n- So, you would like to know when …\n\n## Responder o desviar\n- As I mentioned earlier, …\n- I understand your concern.\n- I’m afraid I’m not the right person to ask about that.\n\n## Cerrar\n- Did that answer your question?"
+  },
+  {
+   "id": "u36-n1",
+   "type": "clase",
+   "title": "Unit 36: Discuss travel issues and concerns",
+   "tags": [
+    "viajes",
+    "business-english",
+    "gramática"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nHablar de riesgos al viajar y dar consejos firmes: precauciones y advertencias (Business English 7, Unidad 36).\n\n## Avisos de viaje: cinco tipos de riesgo\n- **Severe weather**: hurricanes, earthquakes, typhoons, blizzards.\n- **Medical facilities and health**: vaccinations, clean water, insect bites, disease outbreaks.\n- **Traffic safety and road conditions**: poor roads, landslides, livestock on roads.\n- **Crime and terrorism**: organized crime, kidnapping, petty theft, tourist scams.\n- **Civil or political unrest**: strikes, demonstrations, elections, civil war.\n\n## Checklist antes de viajar\nAlertas, moneda y tipo de cambio, clima y costumbres, médico y recetas, documentos, seguro médico, copias con alguien de confianza, empacar ligero (líquidos en bolsa con cierre), datos de la embajada o consulado.\n\n## Giving strong advice\n- **You had better / You really ought to / It’s probably not a bad idea to** + verbo base.\n- **If I were you, I wouldn’t / I don’t think you should** + verbo base.\n- **You must be especially careful if / I suggest you exercise caution if** + oración.\n- **Maybe you should reconsider / I would strongly advise against** + verbo con -ing.\n- Después de **suggest** va el subjuntivo (forma base): I suggest she exercise caution.\n\n## Tarea final\nUna conocida de negocios viene a tu país y quiere rentar un auto para viajar una semana: dale consejos.\n\nListening 1–4: los audios no vienen en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u36-g1",
+   "type": "gloss",
+   "title": "Frases para dar consejos firmes y advertencias",
+   "tags": [
+    "viajes",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Consejo fuerte\n- You had better see a doctor before you go.\n- You really ought to pack some rain gear.\n- It’s probably not a bad idea to drink only bottled water.\n\n## Advertencia\n- If I were you, I wouldn’t carry a lot of cash with me.\n- I don’t think you should drive at night.\n- You must be especially careful if you’re walking alone at night.\n- I suggest you exercise caution if you rent a car.\n\n## Disuadir\n- Maybe you should reconsider going on this trip.\n- I would strongly advise against traveling during the elections.\n\n## Expresión\n- Better safe than sorry: más vale prevenir que lamentar."
+  },
+  {
+   "id": "u37-n1",
+   "type": "clase",
+   "title": "Unit 37: Give advice on business etiquette",
+   "tags": [
+    "etiqueta",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nDar consejos de etiqueta de negocios: comportamiento, vestimenta, formas de tratamiento y presentaciones (Business English 7, Unidad 37).\n\n## Do your homework before you go (respuestas propuestas)\n- 1 Comportamiento distinto en cada cultura → **Watch your manners.**\n- 2 Qué tan formal es la cultura o la empresa → **Be aware of formality levels.**\n- 3 Ropa para negocios y ocasiones sociales → **Dress appropriately.**\n- 4 Nombres, apellidos y títulos → **Use the correct forms of address.**\n- 5 Apretón de manos, beso, abrazo, reverencia → **Use the right greetings.**\n- 6 Respetar lo importante para otra cultura → **Be considerate.**\n\n## Códigos de vestimenta\nbusiness formal → business casual → smart casual → casual / informal.\n\n## Presentar a otras personas\n- Primero se dice el nombre de la persona de mayor rango; el cliente va primero (respuesta propuesta del Listening).\n- Muy formal: Mr. Rutherford, **allow me to present** my business partner, Jonathan Davies.\n- Formal: Ms. Lee, **may I introduce** Mr. Hart, our chief financial officer.\n- Cortés: Mr. and Mrs. Mitchell, **I’d like to introduce** my wife, Clara.\n- Informal: Gary, **this is** Karen White. Karen, this is Gary Summers.\n\n## Tarea final\nCharles, un colega de Los Ángeles, visitará tu oficina: escríbele tus Top 10 Tips de etiqueta y vestimenta.\n\nListening 1: el audio no viene en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u37-g1",
+   "type": "gloss",
+   "title": "Frases para presentar a otras personas y dar consejos de etiqueta",
+   "tags": [
+    "etiqueta",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Presentar\n- Allow me to present our CEO, Dr. Cliff Jordan.\n- May I introduce Mr. Hart, our chief financial officer.\n- I’d like to introduce my colleague, Ana López.\n- Frank, this is Laura Davies. Laura, this is Frank Wells, our new auditor.\n\n## Pedir y dar consejos de etiqueta\n- Do you have any tips on etiquette?\n- I assume that goes for clothing, too?\n- They behave more formally than we do here.\n- Your appearance is very important there.\n\n## Expresiones\n- to put your best foot forward: dar la mejor impresión.\n- As a rule of thumb, …: como regla general, …"
+  },
+  {
+   "id": "u38-n1",
+   "type": "clase",
+   "title": "Unit 38: Discuss business culture in your country",
+   "tags": [
+    "cultura",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nDescribir la cultura de negocios de tu país: comunicación de bajo y alto contexto, relación con el tiempo y expresiones con time (Business English 7, Unidad 38).\n\n## Bajo contexto vs. alto contexto\n- **Low-context**: comunicar es intercambiar información. Directos e informales, van al grano, cuidan la precisión, necesitan toda la información para decidir, prefieren lo verbal.\n- **High-context**: comunicar es formar relaciones. Indirectos y formales, le dan vueltas al tema, pueden omitir detalles, usan lenguaje corporal y cercanía, confían en lo que no se dice.\n\n## Monocrónicas vs. policrónicas\n- **Monochronic**: tiempo medible y limitado; agendas y fechas límite; una tarea a la vez; se valora la puntualidad.\n- **Polychronic**: siempre hay más tiempo; el tiempo se ajusta a las personas; varias tareas a la vez; se valora la flexibilidad.\n\n## Expresiones con time (respuestas propuestas)\n- It’s just a matter of time → It will happen sooner or later.\n- The time is ripe → Now is the time to act.\n- Time flies → Time seems to pass quickly when you’re busy.\n- Time heals all wounds → Everything gets better with time.\n- Time is of the essence → It’s important to act quickly.\n- Time waits for no man → You can’t stop time. Life goes on.\n- Verbos: have, make, gain, find, lose, spend, waste time.\n\n## Karla (alto contexto) y Larry (bajo contexto), respuestas propuestas\n- That’s an interesting point → Larry: they’re considering our opinion / Karla: I disagree with you.\n- We’ll try our best → they will put some effort / don’t expect much.\n- It would be difficult → it’s still possible / No.\n- I know a little about this → you have some background / I’m an expert, but too polite to say so.\n- Can we move on to the next point? → she’s ready to go / we don’t like it.\n- We understand your proposal very well → let’s get down to business / I need to consult with the others.\n\n## Tarea final\nHoja informativa para la Secretaría de Comercio: al menos cuatro puntos sobre cómo hacer negocios en tu país, con ejemplos.\n\nListening 1–2: los audios no vienen en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u38-g1",
+   "type": "gloss",
+   "title": "Expresiones con time y frases para describir tu cultura de negocios",
+   "tags": [
+    "cultura",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Expresiones con time\n- It’s just a matter of time. (es cuestión de tiempo)\n- The time is ripe. (es el momento oportuno)\n- Time flies when you’re having fun. (el tiempo vuela)\n- Time heals all wounds. (el tiempo lo cura todo)\n- Time is of the essence. (el tiempo apremia)\n- Time waits for no man. (el tiempo no espera a nadie)\n\n## Describir tu cultura\n- In my country, people tend to get right to the point.\n- We are a high-context culture: a lot is left unsaid.\n- Relationships come first, so expect some small talk.\n- Punctuality is valued in business meetings.\n- Regardless of the deadline, the boss makes the final decision."
+  },
+  {
+   "id": "u39-n1",
+   "type": "clase",
+   "title": "Unit 39: Describe a travel experience",
+   "tags": [
+    "viajes",
+    "business-english",
+    "gramática"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nContar cómo te fue en un viaje: comparaciones con like, as if y as, y expresiones para describir qué tan servicial fue la gente (Business English 7, Unidad 39).\n\n## like, as if, as\n- **like** + sustantivo: se parece, pero no lo es. We are like fish out of water. They treated us like royalty.\n- **as if** + sujeto + verbo: igual que like, con oración. They welcomed us as if we were family.\n- **as** + sustantivo: es igual o cumple esa función. The head of the company acted as our host.\n\n## ¿Fueron serviciales?\n- Muy serviciales: went out of their way / went the extra mile / bent over backward(s) to help us.\n- Nada serviciales: didn’t even try / couldn’t be bothered / barely lifted a finger to help us.\n\n## Propinas en EE. UU. (Culture Corner)\nBellperson $1–$2 por maleta; room service 12–15% (suele estar incluido); housekeeping $1–$5 por noche; taxi 15–20%; meseros 15–20% antes de impuestos; bartender 10–15%.\n\n## Tarea final\nEstás en tu hotel y te llama un amigo o colega: cuéntale cómo va el viaje (el hotel, el lugar, la gente, tus impresiones).\n\nListening 1–4: los audios no vienen en el PDF. Online Practice: vacío en el PDF."
+  },
+  {
+   "id": "u39-g1",
+   "type": "gloss",
+   "title": "Frases para contar una experiencia de viaje",
+   "tags": [
+    "viajes",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-29",
+   "body": "## Contar cómo te fue\n- It was perfect: the city, the weather, the people …\n- The hotel staff went out of their way to be helpful.\n- They treated us like royalty.\n- At first I felt like a fish out of water.\n- They welcomed us as if we were family.\n\n## Quejarse\n- They couldn’t be bothered to help us.\n- The staff barely lifted a finger.\n\n## Contestar la llamada\n- Hi! Thanks for calling. Everything’s going great, actually.\n- Anyway, I’ll tell you more when I get back."
+  },
+  {
+   "id": "u40-n1",
+   "type": "clase",
+   "title": "Unit 40: Review Unit 4 (unidades 31 a 39)",
+   "tags": [
+    "repaso",
+    "business-english"
+   ],
+   "date": "2026-11-29",
+   "body": "## Objetivo\nRepasar las unidades 31 a 39 de Business English 7: seguridad de la información, presentaciones (tema, puntos clave, públicos distintos, preguntas), viajes, etiqueta y cultura de negocios.\n\n## Respuestas propuestas de Practice\n- **Goal 31**: irreparable, disable, antivirus, undetected, improper, insecure.\n- **Goal 32**: orden f, c, d, b, a, e.\n- **Goal 33**: listening; versión posible con frases de la Unidad 33 (One of the key factors… / And here we come to the main point… / What I recommend is…).\n- **Goal 34**: in other words · To put it another way · Let me explain what I mean · in other words · To give you some examples.\n- **Goal 35**: 1-b, 2-e, 3-c, 4-a, 5-d.\n- **Goal 36**: check, be, to get, going, drinking.\n- **Goal 37**: 1-a, 2-b, 3-b, 4-a.\n- **Goal 38**: 1-e, 2-f, 3-b, 4-c, 5-d, 6-a.\n- **Goal 39**: 1 a 3 dependen del audio; 4 like dogs.\n\n## Your Turn!\n31 DOs y DON’Ts de seguridad · 32 introducción para un Lunch and Learn · 33 punto clave para una capacitación · 34 misma charla para tu equipo y la dirección · 35 cinco preguntas de la feria de empleo · 36 viaje a Arcania · 37 etiqueta de tu país · 38 respuesta al correo de Karen White · 39 llamada sobre un viaje.\n\nConfirma las respuestas con tu clase: el PDF no trae la clave."
+  },
+  {
+   "id": "ag-guia",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Agile: cómo estudiar este curso",
+   "tags": [
+    "agile",
+    "plan-de-estudio"
+   ],
+   "date": "2026-11-29",
+   "body": "## Plan en 5 sesiones (45–60 min)\n- **Sesión 1:** Tema 1 ¿Qué es Agile? + videos 01.01–01.03 → Test Tema 1\n- **Sesión 2:** Tema 2 Impacto de Agile + videos 02.01–02.04 → Test Tema 2\n- **Sesión 3:** Tema 3 Design Thinking + videos 03.01–03.03 → Test Tema 3\n- **Sesión 4:** Tema 4 Scrum (sin video, solo lectura) → Test Tema 4\n- **Sesión 5:** Repaso rápido → Test Final\n\n## Fechas\nLos 5 tests están abiertos desde el 2 nov 2026 y cierran el **5 sep 2027 a las 23:59**. Puedes repetirlos: cuenta la calificación más alta.\n\n## Método\nLee el apunte del tema, repasa el glosario y responde la autoevaluación sin mirar las respuestas.\n\nGuía completa con tablas: https://claude.ai/artifact/P89keYb8P7ZCfunQhVf5fV",
+   "apply": "Bloquear 5 ratos libres en el calendario, uno por sesión, y hacer el test justo al terminar cada tema."
+  },
+  {
+   "id": "ag-t1",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 1. ¿Qué es Agile?",
+   "tags": [
+    "agile",
+    "manifiesto"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nAgile **no es una metodología ni una moda**: es una mentalidad basada en **4 valores y 12 principios** para entregar valor al cliente pronto, de forma continua e incremental. Centro: **el cliente**. Pilares: **personas y cultura**. Base: **mejora continua**.\n\n## Por qué surge\n- El mercado pasó de predecible a cambiante; el cliente cambia de necesidades todo el tiempo.\n- Las empresas necesitan **adaptabilidad, atención continua y rapidez**.\n\n## Línea del tiempo\n- **1940:** Toyota crea el Lean Manufacturing (mejora continua).\n- **1984:** Toyota lo lleva a toda la empresa: Lean Management.\n- **1995:** crisis del software: proyectos de ~3.5 años y **90 % fracasaba**.\n- **Feb. 2001:** **17 programadores**, convocados por **Kent Beck**, firman el **Manifiesto Ágil** en **Utah**.\n\n## Los 4 valores (más lo de la izquierda que lo de la derecha)\n- **Individuos e interacciones** sobre procesos y herramientas (el más importante).\n- **Software funcionando** sobre documentación exhaustiva.\n- **Colaboración con el cliente** sobre negociación contractual.\n- **Respuesta ante el cambio** sobre seguir un plan.\n\nLo de la derecha sigue sirviendo (documentación, contratos), solo importa menos.\n\n## Los 12 principios (versión corta)\n- 1. Cliente satisfecho con entregas tempranas y continuas.\n- 2. Bienvenidos los cambios, incluso tarde.\n- 3. Entregas frecuentes (semanas, no meses).\n- 4. Negocio y desarrollo trabajan juntos a diario.\n- 5. Personas motivadas: entorno, apoyo y confianza.\n- 6. Conversación cara a cara.\n- 7. El software funcionando mide el progreso.\n- 8. Ritmo sostenible.\n- 9. Excelencia técnica y buen diseño.\n- 10. Simplicidad: maximizar el trabajo que no se hace.\n- 11. Equipos autoorganizados.\n- 12. Reflexión periódica para mejorar.\n\n## ¿Por qué Agile?\n- **8 características** de empresas ágiles (Spotify, Amazon, Apple, MÁSMÓVIL): customer centric, compromiso directivo, competencias (inteligencia emocional, autoliderazgo), inquietud del equipo, tecnología colaborativa, sin fórmulas fijas, las resistencias caen con la experiencia, roles facilitadores (Agile Coach, Scrum Master como líder servicial).\n- **5 razones:** cuesta menos, gestiona mejor el cambio, más motivación, más compromiso, producto más cercano a lo que quiere el cliente.\n- **A fondo:** video de la transformación ágil del banco ING Bélgica.\n\n## Autoevaluación\n- ¿Agile es una metodología? → No, una filosofía.\n- ¿Dónde y cuándo se firmó el Manifiesto? → Utah, febrero 2001.\n- ¿Quién convocó a los 17? → Kent Beck.\n- ¿Valor más importante? → Individuos e interacciones.\n- ¿Medida principal de progreso? → Software funcionando.",
+   "apply": "Al empezar un proyecto, preguntarme qué entrega pequeña puedo mostrarle al cliente en 2 semanas en vez de esperar al final."
+  },
+  {
+   "id": "ag-t2",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 2. El impacto de Agile: estrategia y estructura",
+   "tags": [
+    "agile",
+    "organización",
+    "estrategia"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nUna empresa es ágil solo si Agile llega a **todos sus niveles**. Este tema cubre dos: **estratégico** y **estructural**.\n\n## 3 características de una empresa Agile\n- **Orientación al cliente.**\n- **Time-to-market corto** (planificación casi semanal, estructuras flexibles, empleados informados).\n- **Conexión con el ecosistema** (alianzas con partners).\n\n## Nivel estratégico\n- De **capturar valor** para el accionista a **cocrear valor con y para el cliente**.\n- **Customer-centric:** el cliente (usuarios, empleados, accionistas, proveedores) en el centro de todas las decisiones. Ejemplo: Amazon.\n- **Value centered design:** la innovación va de valor, no de tecnología; busca una relación duradera y lealtad.\n\n## Nivel estructural\nCambian la **organización interna** (capas jerárquicas) y la **gobernanza** (cómo se decide).\n- **Tradicional:** pirámide vertical, top-down, silos, control, información mínima hacia abajo, presupuesto anual por departamento. Funciona en entornos estables.\n- **Agile:** pirámide invertida, red de equipos multifuncionales y autoorganizados, liderazgo compartido (coach), transparencia, priorización global por valor, presupuesto por sprints (1–4 semanas). Ideal en entornos **VUCA** (volátil, incierto, complejo, ambiguo).\n- **Financiación Agile:** flexible, responsable (financiar productos, no proyectos) y priorizada.\n\n## Ejemplos\n- **Spotify** (estructura): escuadrón, tribu, división, gremio. Ver caso aparte.\n- **BBVA** (gobernanza): SDA, priorización global trimestral. Ver caso aparte.\n- **A fondo:** video de la transformación Agile de **Bosch**.\n\n## Autoevaluación\n- ¿3 características de una empresa Agile? → Cliente, time-to-market corto, ecosistema.\n- ¿Qué significa VUCA? → Volátil, incierto, complejo, ambiguo.\n- ¿Qué dos cosas cambian en lo estructural? → Organización interna y gobernanza.\n- ¿Financiación Agile? → Flexible, responsable y priorizada.",
+   "apply": "Revisar si en mi trabajo las decisiones se toman por departamento (silos) o por valor al cliente, y proponer una priorización común."
+  },
+  {
+   "id": "ag-t3",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 3. Design Thinking",
+   "tags": [
+    "design-thinking",
+    "innovación"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nProceso **iterativo** para entender al usuario, cuestionar suposiciones y redefinir el problema. Une lo **deseable** para las personas, lo **técnicamente posible** y lo **viable** para el negocio.\n\n## Historia\n- **Herbert Simon** (Nobel de Economía), finales de los 60: introduce el término en *The Sciences of the Artificial*.\n- **Tim Brown** (Stanford, CEO de **IDEO**), 2008: lo populariza en Harvard Business Review con 5 etapas.\n\n## Las 6 fases del curso\n- 1. **Comprender:** definir el problema y su alcance. «La definición del problema es más importante que la solución».\n- 2. **Observar:** empatía con el usuario en su vida diaria.\n- 3. **Definir:** sintetizar y plantear el problema desde el cliente.\n- 4. **Idear:** la fase más creativa.\n- 5. **Prototipar:** rápido y barato.\n- 6. **Testear:** iterar con feedback.\n\nNo siempre son secuenciales. **Doble Diamante:** pensamiento **divergente** (abrir) y **convergente** (elegir); primero el problema correcto, luego la mejor solución.\n\n## 4 principios de diseño\nPersonas primero · comunicación visual e inclusiva · colaborar y cocrear · iterar.\n\n## Fase Comprender\n4 puntos: entender el reto, alinear objetivos, identificar implicados, entender segmentos de clientes.\n- **Reformulación del problema:** ciclos de recopilación → transformación → preparación.\n- **Investigación exploratoria:** campo preliminar.\n- **Desk Research:** fuentes secundarias, tendencias.\n- Herramientas: **mapa mental**, **mapa de contexto**, **mapa de stakeholders**.\n\n## Fase Observar\nResponde: ¿qué **dice**?, ¿cómo **actúa**?, ¿qué **piensa**?, ¿cómo **se siente**?\n- **Entrevistas:** pregunta por qué, sé específico, neutral, nada de sí/no, mejor en pareja.\n- **Safari:** vivir el servicio en su contexto; 5 pasos; 6–8 lugares.\n- **Shadowing:** seguir al usuario como una sombra; tipos **natural, controlado y participativo**.\n- **Focus group:** grupo con facilitador; rápido y barato.\n\n## Autoevaluación\n- ¿Quién popularizó Design Thinking? → Tim Brown (IDEO), 2008.\n- ¿Las 6 fases? → Comprender, Observar, Definir, Idear, Prototipar, Testear.\n- ¿Tipos de Shadowing? → Natural, controlado, participativo.",
+   "apply": "Antes de proponer una solución en el trabajo, hacer 3 entrevistas cortas a usuarios reales preguntando siempre por qué."
+  },
+  {
+   "id": "ag-t4",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Tema 4. Scrum",
+   "tags": [
+    "scrum",
+    "agile"
+   ],
+   "date": "2026-11-29",
+   "body": "## Idea central\nScrum es la **aplicación práctica de los principios ágiles**: marco ligero, fácil de entender, difícil de dominar. Nombre: la **melé del rugby**. Creador citado: **Jeff Sutherland** («el doble de éxito en la mitad de tiempo»). Se basa en el **control empírico**: iterativo e incremental.\n\n## 3 pilares\n**Transparencia · Inspección · Adaptación**\n\n## Sprint\nBloque fijo de **2 a 4 semanas** (lo común: **2**) que termina con una entrega de valor. Sin cambios que afecten al entregable; la calidad no baja.\n\n## 3 roles (equipo core ≤ 10 personas, 100 % dedicado)\n- **Product Owner:** voz del cliente; define y **prioriza** el Product Backlog; valida entregas. Es una sola persona.\n- **Scrum Master:** **servant leader**; elimina obstáculos, facilita ceremonias, protege al equipo.\n- **Scrum Team:** multifuncional y autoorganizado; decide cómo hacer el trabajo.\n\n## 5 ceremonias\n- **Sprint Planning:** qué y cómo; máx. **2 h por semana** de sprint (8 h si son 4 semanas). PO, SM, Team.\n- **Daily:** **15 min**, misma hora. ¿Qué hice ayer? ¿Qué haré hoy? ¿Qué bloqueos tengo? SM y Team.\n- **Sprint Review:** mostrar el incremento y recibir feedback; máx. **1 h por semana**. Incluye **stakeholders**.\n- **Sprint Refinement:** solo si hace falta; re-estimar y dividir **épicas**.\n- **Retrospective:** mejorar como equipo; máx. **1 h por semana**.\n\nMitos: el PO no decide solo qué entra (el equipo se compromete) y estima **todo el equipo**, no solo el líder.\n\n## 3 artefactos\n- **Product Backlog:** lista priorizada de todo el producto (PBIs como **user stories**). El **corazón de Scrum**; nunca está completo.\n- **Sprint Backlog:** lo elegido para el sprint + el plan; se estima en **puntos de esfuerzo relativo, no horas**.\n- **Burndown Chart:** X = días del sprint; Y = trabajo pendiente. Debajo de la línea ideal = vamos bien.\n\n## Ejemplos\nMonash Health (+46 % en atención y satisfacción), campaña de Obama 2012. A fondo: Harman International (MVP, ROI por usuario).\n\n## 8 ventajas\nCompromiso, autoorganización, menos bloqueos, mejor estimación, flexibilidad, menos riesgo, alineación con el cliente, menor time-to-market.\n\n## Autoevaluación\n- Sprint de 2 semanas: ¿máximo del Planning? → 4 horas.\n- ¿Quién prioriza el backlog? → Product Owner.\n- ¿Corazón de Scrum? → Product Backlog.\n- ¿Review vs. Retro? → Review = producto con cliente; Retro = forma de trabajar del equipo.",
+   "apply": "Organizar mi propio estudio en sprints de 2 semanas: backlog de temas, una mini daily conmigo mismo y una retro al cerrar cada sprint."
+  },
+  {
+   "id": "ag-repaso",
+   "type": "apunte",
+   "subject": "agile",
+   "title": "Agile: repaso rápido para el Test Final",
+   "tags": [
+    "agile",
+    "scrum",
+    "design-thinking",
+    "repaso"
+   ],
+   "date": "2026-11-29",
+   "body": "## Datos que más se preguntan\n- Manifiesto Ágil: feb. 2001, Utah, 17 programadores, Kent Beck; 4 valores + 12 principios.\n- Toyota: Lean Manufacturing 1940, Lean Management 1984.\n- Crisis 1995: proyectos de ~3.5 años, 90 % fracasaba.\n- Empresa Agile: cliente, time-to-market corto, ecosistema.\n- VUCA: volátil, incierto, complejo, ambiguo.\n- Spotify: escuadrón (≤ 8), tribu, división, gremio.\n- BBVA: piloto 2014, SDA 2016, priorización trimestral, 33 000 empleados en Agile (2019).\n- Design Thinking: Herbert Simon (60s) → Tim Brown, IDEO (2008); 6 fases; 4 principios.\n- Airbnb 2009: fotos profesionales → ingresos semanales x2.\n- Scrum: 3 pilares, 3 roles, 5 ceremonias, 3 artefactos; sprint 2–4 semanas; equipo ≤ 10.\n- Duraciones: Planning 2 h/semana · Daily 15 min · Review 1 h/semana · Retro 1 h/semana.\n\n## Confusiones típicas\n- **Agile vs. Scrum:** filosofía vs. marco concreto.\n- **PO vs. SM:** el PO decide *qué* (valor); el SM cuida *cómo* (proceso).\n- **Product vs. Sprint Backlog:** todo el producto vs. solo este sprint.\n- **Review vs. Retro:** producto con el cliente vs. el equipo.\n- **División vs. gremio:** misma especialidad con líder vs. comunidad abierta.\n- **Divergente vs. convergente:** abrir opciones vs. elegir.",
+   "apply": "Leerlo 10 minutos antes de cada test."
+  },
+  {
+   "id": "ag-c-spotify",
+   "type": "caso",
+   "subject": "agile",
+   "title": "Caso Spotify: modelo ágil de escuadrones y tribus",
+   "tags": [
+    "agile",
+    "organización",
+    "spotify"
+   ],
+   "date": "2026-11-29",
+   "body": "Adaptación propia de Scrum para organizar la estructura:\n- **Escuadrón (squad):** equipo de máximo 8 personas, autónomo y multifuncional, con una misión a largo plazo. Unidad básica.\n- **Tribu:** grupo de escuadrones con un mismo foco de negocio, en el mismo espacio físico. Matriz escuadrón × división.\n- **División (chapter):** personas de la misma especialidad, con un chapter-lead. Puedes cambiar de escuadrón sin cambiar de jefe.\n- **Gremio (guild):** comunidad abierta e informal de interés; puedes estar en varios.\n\nLa autonomía importa porque **motiva** y **acelera las decisiones**.",
+   "apply": "Identificar en mi organización quiénes serían un escuadrón (equipo de producto) y qué comunidades de práctica (gremios) faltan."
+  },
+  {
+   "id": "ag-c-bbva",
+   "type": "caso",
+   "subject": "agile",
+   "title": "Caso BBVA: priorización global con la SDA",
+   "tags": [
+    "agile",
+    "gobernanza",
+    "bbva"
+   ],
+   "date": "2026-11-29",
+   "body": "- **2014:** piloto con equipos Scrum para una app móvil.\n- **2016:** crea la **SDA (Single Development Agenda)**: una sola priorización de todos los proyectos del banco, con staffing según demanda.\n- **3 pasos:** ideación (objetivo, equipo, valor, entregables, costo y plazo) → priorización **trimestral** (valor y alineación con la estrategia, duplicidades, impacto de no hacerlo) → seguimiento periódico.\n- **2019:** más de 33 000 empleados en Agile; pasó de silos a recursos «líquidos».\n- Cambió presupuestos estáticos por área por una gestión global y dinámica de recursos.",
+   "apply": "Proponer una lista única y priorizada de iniciativas en mi área para evitar duplicidades entre equipos."
+  },
+  {
+   "id": "ag-c-airbnb",
+   "type": "caso",
+   "subject": "agile",
+   "title": "Caso Airbnb: Design Thinking que salvó la empresa",
+   "tags": [
+    "design-thinking",
+    "airbnb"
+   ],
+   "date": "2026-11-29",
+   "body": "En **2009** Airbnb estaba a punto de quebrar. En lugar de programar más, un cofundador fue a Nueva York, pasó tiempo con huéspedes y anfitriones y descubrió que las fotos de los alojamientos eran malas. Las cambió por fotos profesionales: en una semana se **duplicaron los ingresos semanales**.\n\nLección: el código no resuelve todo; hay que salir a hablar con los clientes. Hoy los nuevos empleados hacen un viaje en sus primeras semanas y documentan la experiencia.",
+   "apply": "Cuando un indicador no mejora, observar al usuario en su contexto antes de construir otra funcionalidad."
+  },
+  {
+   "id": "ag-g-manifiesto",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Manifiesto Ágil",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Documento firmado en Utah (feb. 2001) por 17 programadores convocados por Kent Beck: 4 valores y 12 principios."
+  },
+  {
+   "id": "ag-g-lean",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Lean",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Filosofía de mejora continua nacida en Toyota: Lean Manufacturing (1940) y Lean Management (1984)."
+  },
+  {
+   "id": "ag-g-vuca",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "VUCA",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Entorno volátil, incierto, complejo y ambiguo; donde Agile da ventaja frente a la estructura tradicional."
+  },
+  {
+   "id": "ag-g-customer-centric",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Customer-centric",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Empresa que pone al cliente en el centro de todas sus decisiones y su satisfacción como máxima prioridad."
+  },
+  {
+   "id": "ag-g-vcd",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Value centered design",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Diseño centrado en el valor: busca una relación duradera y lealtad del usuario, no solo cubrir necesidades."
+  },
+  {
+   "id": "ag-g-sda",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "SDA (Single Development Agenda)",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Modelo de BBVA (2016) para priorizar de forma global y trimestral todos los proyectos del banco."
+  },
+  {
+   "id": "ag-g-design-thinking",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Design Thinking",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Proceso iterativo y centrado en las personas para redefinir problemas y crear soluciones deseables, factibles y viables."
+  },
+  {
+   "id": "ag-g-doble-diamante",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Doble Diamante",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Representación de Design Thinking: pensamiento divergente y convergente, primero para el problema y luego para la solución."
+  },
+  {
+   "id": "ag-g-desk-research",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Desk Research",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Investigación secundaria con fuentes publicadas (webs, libros, artículos) para detectar tendencias."
+  },
+  {
+   "id": "ag-g-shadowing",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Shadowing",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Observar al usuario como una sombra mientras usa el producto, sin intervenir. Tipos: natural, controlado, participativo."
+  },
+  {
+   "id": "ag-g-safari",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Safari",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Técnica de observación: vivir el servicio en su contexto real para recoger la «verdad de la calle»."
+  },
+  {
+   "id": "ag-g-scrum",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Scrum",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Marco ágil para productos complejos: sprints, 3 roles, 5 ceremonias y 3 artefactos. Nombre tomado de la melé del rugby."
+  },
+  {
+   "id": "ag-g-sprint",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Sprint",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Bloque de tiempo fijo de 2 a 4 semanas al final del cual se entrega valor."
+  },
+  {
+   "id": "ag-g-po",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Product Owner",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Rol de Scrum que representa al cliente y prioriza el Product Backlog. Es una sola persona."
+  },
+  {
+   "id": "ag-g-sm",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Scrum Master",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Rol de Scrum que actúa como servant leader: elimina obstáculos y asegura que Scrum se aplique bien."
+  },
+  {
+   "id": "ag-g-pb",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Product Backlog",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Lista priorizada de todo lo que debe tener el producto; el corazón de Scrum."
+  },
+  {
+   "id": "ag-g-sb",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Sprint Backlog",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Elementos del Product Backlog elegidos para el sprint, estimados en puntos de esfuerzo relativo."
+  },
+  {
+   "id": "ag-g-burndown",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Burndown Chart",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Gráfica del trabajo pendiente del sprint: X = días, Y = trabajo comprometido."
+  },
+  {
+   "id": "ag-g-user-story",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "User story",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Descripción de una interacción del usuario con la solución; debe caber en un sprint."
+  },
+  {
+   "id": "ag-g-epica",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "Épica",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "User story demasiado grande que se divide en otras más pequeñas, normalmente en el Refinement."
+  },
+  {
+   "id": "ag-g-mvp",
+   "type": "gloss",
+   "subject": "agile",
+   "title": "MVP",
+   "tags": [
+    "agile",
+    "glosario"
+   ],
+   "date": "2026-11-29",
+   "body": "Producto mínimo viable: la versión más simple que permite validar una idea con usuarios reales."
+  }
+ ],
+ "vocab": [
+  {
+   "id": "u29-v01",
+   "word": "asset",
+   "meaning": "activo; recurso valioso (el PDF lo equipara a «ventaja»)",
+   "example": "Our data is one of the company's most valuable assets.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v02",
+   "word": "(to put) at risk",
+   "meaning": "(poner) en riesgo",
+   "example": "Skipping safety checks puts the whole team at risk.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v03",
+   "word": "to minimize",
+   "meaning": "minimizar, reducir al mínimo",
+   "example": "We installed alarms to minimize the damage from fires.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v04",
+   "word": "health",
+   "meaning": "salud",
+   "example": "Employee health and safety comes first.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "A2"
+  },
+  {
+   "id": "u29-v05",
+   "word": "supply chain",
+   "meaning": "cadena de suministro",
+   "example": "A delay in the supply chain can stop production.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v06",
+   "word": "likelihood",
+   "meaning": "probabilidad de que algo ocurra",
+   "example": "The likelihood of a server failure is low.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v07",
+   "word": "(im)probable",
+   "meaning": "(im)probable",
+   "example": "A major flood is improbable in this area.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v08",
+   "word": "consequences",
+   "meaning": "consecuencias",
+   "example": "The consequences of a data leak can be severe.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v09",
+   "word": "severity",
+   "meaning": "gravedad",
+   "example": "We rate each risk by its likelihood and severity.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v10",
+   "word": "numerous",
+   "meaning": "numerosos",
+   "example": "The company has numerous suppliers in different countries.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v11",
+   "word": "to engage in",
+   "meaning": "participar en, dedicarse a",
+   "example": "The company does not engage in risky investments.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v12",
+   "word": "to diversify",
+   "meaning": "diversificar",
+   "example": "They diversified their suppliers to reduce risk.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v13",
+   "word": "third party",
+   "meaning": "tercero (persona o empresa ajena)",
+   "example": "We transfer part of the risk to a third party, such as an insurance company.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v14",
+   "word": "to pose a risk",
+   "meaning": "representar un riesgo",
+   "example": "Old equipment poses a risk to workers.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v15",
+   "word": "to run the risk of",
+   "meaning": "correr el riesgo de",
+   "example": "If we skip the backups, we run the risk of losing data.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v16",
+   "word": "to weigh the risk",
+   "meaning": "sopesar el riesgo",
+   "example": "Managers must weigh the risk before approving a new project.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v17",
+   "word": "to spread the risk",
+   "meaning": "repartir o distribuir el riesgo",
+   "example": "Investing in several markets spreads the risk.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v18",
+   "word": "to assess",
+   "meaning": "evaluar",
+   "example": "First we assess the risk, then we decide what to do.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B2"
+  },
+  {
+   "id": "u29-v19",
+   "word": "to avoid",
+   "meaning": "evitar",
+   "example": "We avoid activities that are unnecessarily risky.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v20",
+   "word": "to balance",
+   "meaning": "equilibrar",
+   "example": "We balance the risk against the possible benefit.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v21",
+   "word": "to carry (a risk)",
+   "meaning": "conllevar (un riesgo)",
+   "example": "Every new project carries some risk.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v22",
+   "word": "to eliminate",
+   "meaning": "eliminar",
+   "example": "Better lighting can eliminate some accidents.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v23",
+   "word": "to face (a risk)",
+   "meaning": "enfrentar (un riesgo)",
+   "example": "Small companies face many financial risks.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v24",
+   "word": "to identify",
+   "meaning": "identificar",
+   "example": "The first step is to identify the main risks.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v25",
+   "word": "to involve",
+   "meaning": "implicar",
+   "example": "Working at heights involves serious risks.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v26",
+   "word": "to transfer",
+   "meaning": "transferir",
+   "example": "Insurance lets us transfer risk to another company.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v27",
+   "word": "to control",
+   "meaning": "controlar, mantener bajo control",
+   "example": "We control the risk with regular inspections.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u29-v28",
+   "word": "to accept",
+   "meaning": "aceptar",
+   "example": "Some very small risks are simply accepted.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 29",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v01",
+   "word": "to wipe",
+   "meaning": "borrar por completo (un disco o dispositivo)",
+   "example": "Always wipe the hard drive before you sell an old computer.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v02",
+   "word": "hard drive",
+   "meaning": "disco duro",
+   "example": "The hard drive contained thousands of confidential documents.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "A2"
+  },
+  {
+   "id": "u31-v03",
+   "word": "inadvertently",
+   "meaning": "sin querer, por descuido",
+   "example": "He inadvertently shared his password when he answered a spam email.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v04",
+   "word": "to compromise (a system)",
+   "meaning": "comprometer, vulnerar la seguridad (de un sistema)",
+   "example": "A weak password can compromise the whole system.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v05",
+   "word": "malicious",
+   "meaning": "malicioso, con mala intención",
+   "example": "A malicious program was logging every keystroke.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v06",
+   "word": "to disrupt",
+   "meaning": "interrumpir, alterar el funcionamiento",
+   "example": "The attack disrupted our servers for two hours.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v07",
+   "word": "sensitive (information)",
+   "meaning": "(información) confidencial o delicada",
+   "example": "Never send sensitive information by unencrypted email.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v08",
+   "word": "(un)authorized",
+   "meaning": "(no) autorizado",
+   "example": "Only authorized staff can enter the server room.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v09",
+   "word": "fraudulent",
+   "meaning": "fraudulento",
+   "example": "The fraudulent website looked exactly like our bank's.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v10",
+   "word": "to trick (someone) into doing something",
+   "meaning": "engañar a alguien para que haga algo",
+   "example": "Phishing emails try to trick you into revealing your password.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v11",
+   "word": "username",
+   "meaning": "nombre de usuario",
+   "example": "Your username is visible, but your password must stay private.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "A2"
+  },
+  {
+   "id": "u31-v12",
+   "word": "password",
+   "meaning": "contraseña",
+   "example": "Use a long password and change it regularly.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "A2"
+  },
+  {
+   "id": "u31-v13",
+   "word": "hacking",
+   "meaning": "acceso no autorizado a un sistema informático",
+   "example": "Hacking is using a computer to gain unauthorized access to data.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v14",
+   "word": "phishing",
+   "meaning": "correos y sitios falsos para robar datos personales",
+   "example": "I reported the phishing email to the security team.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v15",
+   "word": "skimming",
+   "meaning": "copia ilegal de los datos de una tarjeta",
+   "example": "Skimming devices are sometimes hidden inside ATMs.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v16",
+   "word": "malware",
+   "meaning": "software malicioso",
+   "example": "Malware can steal data without the user knowing.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v17",
+   "word": "antibacterial",
+   "meaning": "antibacterial",
+   "example": "Antibacterial soap helps kill germs.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "A2"
+  },
+  {
+   "id": "u31-v18",
+   "word": "antivirus",
+   "meaning": "antivirus",
+   "example": "Antivirus software must be kept up-to-date.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "A2"
+  },
+  {
+   "id": "u31-v19",
+   "word": "to counteract",
+   "meaning": "contrarrestar",
+   "example": "Regular updates help counteract the latest threats.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v20",
+   "word": "counterclockwise (UK: anticlockwise)",
+   "meaning": "en sentido contrario a las agujas del reloj",
+   "example": "Turn the dial counterclockwise to unlock the cabinet.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v21",
+   "word": "illegitimate",
+   "meaning": "ilegítimo",
+   "example": "They were using an illegitimate copy of the software.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v22",
+   "word": "illicit",
+   "meaning": "ilícito",
+   "example": "Illicit access to customer data is a serious crime.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v23",
+   "word": "improper",
+   "meaning": "inadecuado, indebido",
+   "example": "Improper maintenance can leave systems vulnerable.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v24",
+   "word": "irreparable",
+   "meaning": "irreparable",
+   "example": "The virus caused irreparable damage to the files.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v25",
+   "word": "irreplaceable",
+   "meaning": "insustituible",
+   "example": "Those old records are irreplaceable.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u31-v26",
+   "word": "undetected",
+   "meaning": "sin ser detectado",
+   "example": "Some malware stays undetected for months.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v27",
+   "word": "unencrypted",
+   "meaning": "sin cifrar",
+   "example": "An unencrypted laptop is a big risk if it is stolen.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v28",
+   "word": "to log",
+   "meaning": "registrar",
+   "example": "The program logs every key you press.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v29",
+   "word": "keystroke",
+   "meaning": "pulsación de tecla",
+   "example": "Spyware can record your keystrokes.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v30",
+   "word": "patch",
+   "meaning": "parche (de software)",
+   "example": "Install the security patch as soon as possible.",
+   "box": 1,
+   "next": "2026-11-23",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v31",
+   "word": "to infect",
+   "meaning": "infectar",
+   "example": "Opening the attachment infected the computer.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v32",
+   "word": "flaw",
+   "meaning": "falla, defecto",
+   "example": "Hackers found a flaw in the application.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v33",
+   "word": "flawed",
+   "meaning": "defectuoso, con fallas",
+   "example": "The design of the system was flawed.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v34",
+   "word": "to dispose of",
+   "meaning": "deshacerse de, desechar",
+   "example": "Dispose of old documents in a secure way.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v35",
+   "word": "disposal",
+   "meaning": "eliminación, desecho",
+   "example": "Insecure disposal of paper files can leak data.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v36",
+   "word": "cybercrime",
+   "meaning": "ciberdelito",
+   "example": "According to reports, cybercrime is on the rise worldwide.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B1"
+  },
+  {
+   "id": "u31-v37",
+   "word": "An ounce of prevention is worth a pound of cure",
+   "meaning": "más vale prevenir que lamentar",
+   "example": "We train the staff because an ounce of prevention is worth a pound of cure.",
+   "box": 0,
+   "next": "2026-11-22",
+   "lesson": "Unidad 31",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v01",
+   "word": "to persuade (someone) to…",
+   "meaning": "persuadir a alguien de adoptar un enfoque o acción",
+   "example": "I need to persuade the team to adopt code reviews.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v02",
+   "word": "context",
+   "meaning": "contexto, antecedentes",
+   "example": "Let me give you some context before I show the numbers.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v03",
+   "word": "city council",
+   "meaning": "ayuntamiento, concejo municipal",
+   "example": "The city council approved the budget for the new plant.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v04",
+   "word": "to pull / withdraw funding",
+   "meaning": "retirar el financiamiento",
+   "example": "The board may pull funding if the project keeps falling behind.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v05",
+   "word": "to rehearse",
+   "meaning": "ensayar",
+   "example": "I always rehearse my demo twice before a client meeting.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v06",
+   "word": "outline",
+   "meaning": "esquema, puntos que vas a cubrir",
+   "example": "I’ll start with a quick outline of the talk.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v07",
+   "word": "to wrap up",
+   "meaning": "concluir, cerrar",
+   "example": "I’ll wrap up by summarizing the three main risks.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v08",
+   "word": "in decline",
+   "meaning": "en declive",
+   "example": "Sales of the old product are in decline.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v09",
+   "word": "to revamp",
+   "meaning": "renovar, rehacer",
+   "example": "We plan to revamp the onboarding process this quarter.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v10",
+   "word": "passing phase",
+   "meaning": "etapa pasajera",
+   "example": "The slowdown is just a passing phase.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v11",
+   "word": "to encounter",
+   "meaning": "encontrarse con, enfrentar",
+   "example": "We encountered several problems during the migration.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v12",
+   "word": "to transition",
+   "meaning": "pasar de un punto al siguiente; hacer la transición",
+   "example": "Let me transition to the next part of the presentation.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v13",
+   "word": "posture",
+   "meaning": "postura corporal",
+   "example": "Good posture makes you look more confident when you present.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u32-v14",
+   "word": "to project",
+   "meaning": "proyectar la voz (interpretación mía; el PDF no lo desarrolla)",
+   "example": "Speak clearly and project your voice to the back of the room.",
+   "box": 0,
+   "next": "2026-11-24",
+   "lesson": "Unidad 32",
+   "level": "B2"
+  },
+  {
+   "id": "u33-v01",
+   "word": "the crux of the matter",
+   "meaning": "el meollo del asunto, lo esencial",
+   "example": "Slow deployments, in my view, are the crux of the matter.",
+   "lesson": "Unidad 33",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v02",
+   "word": "rethink (n., v.)",
+   "meaning": "replanteamiento; replantear (sustantivo: REthink; verbo: reTHINK)",
+   "example": "We need a rethink of our selling methods.",
+   "lesson": "Unidad 33",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v03",
+   "word": "to place emphasis on",
+   "meaning": "poner énfasis en",
+   "example": "In this release we placed emphasis on security.",
+   "lesson": "Unidad 33",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v04",
+   "word": "to highlight",
+   "meaning": "resaltar, destacar",
+   "example": "I’d like to highlight the results of the last sprint.",
+   "lesson": "Unidad 33",
+   "level": "B1",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v05",
+   "word": "highlighter",
+   "meaning": "marcatextos, resaltador",
+   "example": "She marked the key figures with a yellow highlighter.",
+   "lesson": "Unidad 33",
+   "level": "B1",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v06",
+   "word": "to express",
+   "meaning": "expresar",
+   "example": "Descriptive gestures express ideas of size and shape.",
+   "lesson": "Unidad 33",
+   "level": "B1",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v07",
+   "word": "to signify",
+   "meaning": "señalar, indicar, significar",
+   "example": "Counting gestures signify the different points of an argument.",
+   "lesson": "Unidad 33",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v08",
+   "word": "to convey",
+   "meaning": "transmitir (una idea o emoción)",
+   "example": "Your tone of voice conveys how confident you are.",
+   "lesson": "Unidad 33",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v09",
+   "word": "to point out",
+   "meaning": "señalar, hacer notar",
+   "example": "I’d particularly like to point out the delivery times.",
+   "lesson": "Unidad 33",
+   "level": "B1",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u33-v10",
+   "word": "key factor",
+   "meaning": "factor clave",
+   "example": "One of the key factors we need to consider is cost.",
+   "lesson": "Unidad 33",
+   "level": "B1",
+   "box": 0,
+   "next": "2026-11-26"
+  },
+  {
+   "id": "u34-v01",
+   "word": "homogeneous",
+   "meaning": "homogéneo, parecido entre sí",
+   "example": "The audience was quite homogeneous: all of them were developers.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v02",
+   "word": "assumption",
+   "meaning": "suposición",
+   "example": "Don’t make assumptions about what your audience already knows.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v03",
+   "word": "jargon",
+   "meaning": "jerga técnica de una profesión",
+   "example": "Avoid jargon when you present to the sales team.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v04",
+   "word": "layperson",
+   "meaning": "persona no experta, lego (plural: laypeople)",
+   "example": "Explain it so that a layperson can understand it.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v05",
+   "word": "definition",
+   "meaning": "definición",
+   "example": "Give a short definition the first time you use a technical term.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v06",
+   "word": "to interact",
+   "meaning": "interactuar",
+   "example": "I want the audience to interact with the demo.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v07",
+   "word": "interactive",
+   "meaning": "interactivo",
+   "example": "We prepared an interactive workshop instead of a lecture.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v08",
+   "word": "voluntary",
+   "meaning": "voluntario, no obligatorio",
+   "example": "Attendance at the training session is voluntary.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v09",
+   "word": "lecture",
+   "meaning": "conferencia, clase expositiva",
+   "example": "Nobody wants a one-hour lecture on Friday afternoon.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v10",
+   "word": "hands-on",
+   "meaning": "práctico, de manos a la obra",
+   "example": "The session will be hands-on, so bring your laptop.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v11",
+   "word": "acute",
+   "meaning": "agudo (intenso y breve)",
+   "example": "Acute pain comes on and goes away quickly.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v12",
+   "word": "chronic",
+   "meaning": "crónico (que dura mucho tiempo)",
+   "example": "We have a chronic lack of testers in the team.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v13",
+   "word": "to edit",
+   "meaning": "editar, corregir un texto",
+   "example": "Please edit the document before you send it to the client.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v14",
+   "word": "to forego (forgo)",
+   "meaning": "renunciar a, privarse de",
+   "example": "We decided to forego the bonus to fund the new project.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v15",
+   "word": "to lock up (cash)",
+   "meaning": "inmovilizar (dinero)",
+   "example": "I don’t want my savings locked up for five years.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u34-v16",
+   "word": "In other words, …",
+   "meaning": "en otras palabras",
+   "example": "We need to roll back; in other words, return to the previous version.",
+   "lesson": "Unidad 34",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v01",
+   "word": "Q&A session",
+   "meaning": "ronda de preguntas y respuestas",
+   "example": "We’ll have a short Q&A session at the end of the talk.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v02",
+   "word": "off-topic",
+   "meaning": "fuera de tema",
+   "example": "That question is a bit off-topic, but I’m happy to talk about it later.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v03",
+   "word": "to evade",
+   "meaning": "evadir, esquivar",
+   "example": "The manager evaded the question about layoffs.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v04",
+   "word": "sales force",
+   "meaning": "fuerza de ventas, equipo comercial",
+   "example": "Our sales force will get a bonus if they reach the target.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v05",
+   "word": "to justify",
+   "meaning": "justificar",
+   "example": "Can you justify such a big increase in the budget?",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v06",
+   "word": "sympathetic",
+   "meaning": "comprensivo, empático (falso amigo: no es «simpático»)",
+   "example": "My boss was very sympathetic when I explained the problem.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v07",
+   "word": "midrange",
+   "meaning": "de gama media",
+   "example": "Most customers buy the midrange model.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v08",
+   "word": "top-of-the-line",
+   "meaning": "de gama alta, lo mejor de la línea",
+   "example": "We bought top-of-the-line laptops for the design team.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v09",
+   "word": "to keep pace with",
+   "meaning": "seguir el ritmo de, mantenerse a la par",
+   "example": "It’s hard to keep pace with all the new frameworks.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v10",
+   "word": "to keep track of",
+   "meaning": "llevar el control de",
+   "example": "We use a dashboard to keep track of open tickets.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v11",
+   "word": "to keep an eye on",
+   "meaning": "vigilar, estar pendiente de",
+   "example": "Please keep an eye on the server logs tonight.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v12",
+   "word": "to keep (someone) waiting",
+   "meaning": "hacer esperar (a alguien)",
+   "example": "Sorry to keep you waiting; the meeting ran late.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v13",
+   "word": "to keep your word",
+   "meaning": "cumplir tu palabra",
+   "example": "He promised to fix it by Friday, and he kept his word.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u35-v14",
+   "word": "whether",
+   "meaning": "si (en preguntas indirectas de sí o no)",
+   "example": "Your question was whether a decision has been made yet.",
+   "lesson": "Unidad 35",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v01",
+   "word": "hilly",
+   "meaning": "montañoso, con colinas",
+   "example": "The road to the coast is hilly and narrow.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v02",
+   "word": "(rain) gear",
+   "meaning": "equipo (para lluvia)",
+   "example": "Pack some rain gear; it rains every afternoon in July.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v03",
+   "word": "charming",
+   "meaning": "encantador",
+   "example": "It’s a charming little town with great food.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v04",
+   "word": "(travel) alert / advisory",
+   "meaning": "alerta / aviso oficial de viaje",
+   "example": "Check the travel advisories before you book your flight.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v05",
+   "word": "civil unrest",
+   "meaning": "disturbios civiles",
+   "example": "There was some civil unrest in the capital after the election.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v06",
+   "word": "better safe than sorry",
+   "meaning": "más vale prevenir que lamentar",
+   "example": "I made a backup before the update; better safe than sorry.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v07",
+   "word": "jet lag",
+   "meaning": "desfase horario",
+   "example": "I always have terrible jet lag after flying to Asia.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v08",
+   "word": "to hydrate",
+   "meaning": "hidratarse",
+   "example": "Remember to hydrate during long flights.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v09",
+   "word": "to yield",
+   "meaning": "dar como resultado, arrojar",
+   "example": "A quick search yields a long list of results.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v10",
+   "word": "outbreak",
+   "meaning": "brote (de una enfermedad)",
+   "example": "There was a flu outbreak in the office last winter.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v11",
+   "word": "landslide",
+   "meaning": "deslave, derrumbe",
+   "example": "The road was closed because of a landslide.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v12",
+   "word": "livestock",
+   "meaning": "ganado",
+   "example": "Be careful: there may be livestock on rural roads.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v13",
+   "word": "petty theft",
+   "meaning": "robo menor, ratería",
+   "example": "Petty theft is common in crowded tourist areas.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v14",
+   "word": "trusted",
+   "meaning": "de confianza",
+   "example": "Leave a copy of your passport with a trusted friend.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v15",
+   "word": "embassy / consulate",
+   "meaning": "embajada / consulado",
+   "example": "Write down the address of the nearest consulate.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v16",
+   "word": "immunization",
+   "meaning": "inmunización, vacunación",
+   "example": "Ask your doctor which immunizations you need.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v17",
+   "word": "to exercise caution",
+   "meaning": "tener precaución",
+   "example": "I suggest you exercise caution if you drive at night.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v18",
+   "word": "had better",
+   "meaning": "más vale que, deberías (advertencia)",
+   "example": "You’d better leave early; traffic is terrible on Fridays.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u36-v19",
+   "word": "to advise against (+ -ing)",
+   "meaning": "desaconsejar",
+   "example": "I would strongly advise against changing money on the street.",
+   "lesson": "Unidad 36",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v01",
+   "word": "fashion-conscious",
+   "meaning": "que cuida la moda",
+   "example": "People in that city are very fashion-conscious.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v02",
+   "word": "manners",
+   "meaning": "modales",
+   "example": "Good table manners are important at business dinners.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v03",
+   "word": "form of address",
+   "meaning": "forma de tratamiento (Mr., Dr., nombre…)",
+   "example": "In Mexico, “Ingeniero” is a common form of address.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v04",
+   "word": "considerate",
+   "meaning": "considerado, atento con los demás",
+   "example": "It was very considerate of you to send the agenda in advance.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v05",
+   "word": "protocol",
+   "meaning": "protocolo",
+   "example": "The protocol for greeting senior managers is quite formal.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v06",
+   "word": "to put (one’s) best foot forward",
+   "meaning": "dar la mejor impresión",
+   "example": "It’s your first meeting with the client, so put your best foot forward.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v07",
+   "word": "stylish",
+   "meaning": "elegante, con estilo",
+   "example": "She always wears stylish suits to meetings.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v08",
+   "word": "smart (clothes)",
+   "meaning": "arreglado, bien vestido",
+   "example": "The dress code for the dinner is smart casual.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v09",
+   "word": "tailored",
+   "meaning": "a la medida, entallado",
+   "example": "He wore a tailored jacket to the conference.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v10",
+   "word": "rule of thumb",
+   "meaning": "regla práctica, regla general",
+   "example": "As a rule of thumb, dress one level above the dress code.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v11",
+   "word": "to get something straight",
+   "meaning": "dejar algo claro, entenderlo bien",
+   "example": "Let me get this straight: the meeting is on Monday, not Tuesday?",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v12",
+   "word": "rank",
+   "meaning": "rango, jerarquía",
+   "example": "Introduce the person of lower rank to the person of higher rank.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v13",
+   "word": "status",
+   "meaning": "posición, estatus",
+   "example": "In some cultures, status is shown by job titles.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v14",
+   "word": "attire",
+   "meaning": "vestimenta, atuendo",
+   "example": "Formal business attire is expected at the board meeting.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u37-v15",
+   "word": "Allow me to present …",
+   "meaning": "permítame presentarle a … (muy formal)",
+   "example": "Mr. Rutherford, allow me to present my business partner, Jonathan Davies.",
+   "lesson": "Unidad 37",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v01",
+   "word": "conduct",
+   "meaning": "conducta, comportamiento",
+   "example": "His conduct during the negotiation was very professional.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v02",
+   "word": "code of conduct",
+   "meaning": "código de conducta",
+   "example": "All employees must sign the company’s code of conduct.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v03",
+   "word": "eye contact",
+   "meaning": "contacto visual",
+   "example": "In some cultures, constant eye contact is considered rude.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v04",
+   "word": "to speak (one’s) mind",
+   "meaning": "decir lo que uno piensa",
+   "example": "In our team, everyone is free to speak their mind.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v05",
+   "word": "continuum",
+   "meaning": "espectro, escala continua",
+   "example": "Cultures can be placed on a continuum from low-context to high-context.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v06",
+   "word": "proximity",
+   "meaning": "cercanía física",
+   "example": "Physical proximity during conversations varies from culture to culture.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v07",
+   "word": "time-conscious",
+   "meaning": "muy pendiente del tiempo",
+   "example": "Our German partners are very time-conscious.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v08",
+   "word": "regardless (of)",
+   "meaning": "sin importar, independientemente de",
+   "example": "The release goes out on Friday, regardless of the weather.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v09",
+   "word": "to rule",
+   "meaning": "regir, dominar",
+   "example": "In monochronic cultures, the schedule rules.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v10",
+   "word": "faux pas",
+   "meaning": "metida de pata social",
+   "example": "Talking about money at the first lunch would be a faux pas there.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v11",
+   "word": "low-context / high-context",
+   "meaning": "de bajo / alto contexto (estilo de comunicación)",
+   "example": "In high-context cultures, a lot is communicated without words.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v12",
+   "word": "It’s just a matter of time.",
+   "meaning": "es cuestión de tiempo",
+   "example": "It’s just a matter of time before we find the bug.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v13",
+   "word": "The time is ripe.",
+   "meaning": "es el momento oportuno",
+   "example": "The market is growing; the time is ripe to launch the app.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u38-v14",
+   "word": "Time is of the essence.",
+   "meaning": "el tiempo apremia",
+   "example": "Time is of the essence, so let’s decide today.",
+   "lesson": "Unidad 38",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v01",
+   "word": "border control",
+   "meaning": "control fronterizo, migración",
+   "example": "It took us an hour to get through border control.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v02",
+   "word": "armed",
+   "meaning": "armado",
+   "example": "There were armed guards at the entrance of the embassy.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v03",
+   "word": "maze",
+   "meaning": "laberinto",
+   "example": "The old part of the city is like a maze.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v04",
+   "word": "aide",
+   "meaning": "asistente, ayudante",
+   "example": "The minister’s aide met us at the airport.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v05",
+   "word": "thoughtful",
+   "meaning": "atento, considerado",
+   "example": "It was very thoughtful of them to send flowers to my room.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v06",
+   "word": "attentive",
+   "meaning": "atento, pendiente",
+   "example": "The waiters were friendly and attentive.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v07",
+   "word": "(conversation) snippet",
+   "meaning": "fragmento (de una conversación)",
+   "example": "I only heard a snippet of their conversation.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v08",
+   "word": "a fish out of water",
+   "meaning": "como pez fuera del agua",
+   "example": "On my first day abroad, I felt like a fish out of water.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v09",
+   "word": "to go out of one’s way",
+   "meaning": "desvivirse, hacer un esfuerzo extra",
+   "example": "The hotel employees went out of their way to make me comfortable.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v10",
+   "word": "to go the extra mile",
+   "meaning": "hacer más de lo esperado",
+   "example": "Our support team always goes the extra mile for clients.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v11",
+   "word": "to bend over backward(s)",
+   "meaning": "hacer lo imposible (por ayudar)",
+   "example": "Our hosts bent over backward to make us feel at home.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v12",
+   "word": "can’t be bothered (to)",
+   "meaning": "no tomarse la molestia de",
+   "example": "The clerk couldn’t be bothered to answer our questions.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v13",
+   "word": "to barely lift a finger",
+   "meaning": "apenas mover un dedo",
+   "example": "He barely lifted a finger during the whole project.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v14",
+   "word": "as if",
+   "meaning": "como si (+ sujeto + verbo)",
+   "example": "They welcomed us as if we were family.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u39-v15",
+   "word": "gratuity",
+   "meaning": "propina (formal)",
+   "example": "A 15% gratuity is included in the bill.",
+   "lesson": "Unidad 39",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u40-v01",
+   "word": "a carrot or a stick",
+   "meaning": "la zanahoria o el garrote (premiar o castigar)",
+   "example": "Should we use a carrot or a stick to improve performance?",
+   "lesson": "Unidad 40",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u40-v02",
+   "word": "proactively",
+   "meaning": "de forma proactiva, anticipándose",
+   "example": "We deal with security risks proactively, before they happen.",
+   "lesson": "Unidad 40",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u40-v03",
+   "word": "reactively",
+   "meaning": "de forma reactiva, cuando ya pasó",
+   "example": "If we only act reactively, we just limit the damage.",
+   "lesson": "Unidad 40",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u40-v04",
+   "word": "pedometer",
+   "meaning": "podómetro",
+   "example": "Everyone in the competition will get a pedometer.",
+   "lesson": "Unidad 40",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u40-v05",
+   "word": "to reimburse",
+   "meaning": "reembolsar",
+   "example": "The company will reimburse your travel expenses.",
+   "lesson": "Unidad 40",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "id": "u40-v06",
+   "word": "mileage",
+   "meaning": "kilometraje (en millas)",
+   "example": "Keep accurate records of your mileage and costs.",
+   "lesson": "Unidad 40",
+   "level": "B2",
+   "box": 0,
+   "next": "2026-11-29"
+  },
+  {
+   "box": 0,
+   "example": "We can leverage existing data.",
+   "id": "v0",
+   "lesson": "General",
+   "level": "B2",
+   "meaning": "aprovechar, apalancar",
+   "next": "2026-11-22",
+   "s": 1,
+   "word": "leverage"
+  },
+  {
+   "box": 3,
+   "example": "The roadmap shows our Q1 priorities.",
+   "id": "v1",
+   "lesson": "General",
+   "level": "B1",
+   "meaning": "hoja de ruta",
+   "next": "2026-11-29",
+   "s": 1,
+   "word": "roadmap"
+  },
+  {
+   "box": 0,
+   "example": "Every stakeholder must approve it.",
+   "id": "v2",
+   "lesson": "General",
+   "level": "B2",
+   "meaning": "parte interesada",
+   "next": "2026-11-22",
+   "s": 1,
+   "word": "stakeholder"
+  },
+  {
+   "box": 0,
+   "example": "The database is the bottleneck.",
+   "id": "v3",
+   "lesson": "General",
+   "level": "B1",
+   "meaning": "cuello de botella",
+   "next": "2026-11-22",
+   "s": 1,
+   "word": "bottleneck"
+  },
+  {
+   "box": 4,
+   "example": "We will roll out the feature next week.",
+   "id": "v4",
+   "lesson": "General",
+   "level": "B1",
+   "meaning": "desplegar",
+   "next": "2026-11-22",
+   "s": 1,
+   "word": "to roll out"
+  },
+  {
+   "box": 0,
+   "example": "I am a developer.",
+   "id": "vb-A0-to-be",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "ser o estar",
+   "next": "2026-11-22",
+   "word": "to be"
+  },
+  {
+   "box": 0,
+   "example": "Please come here.",
+   "id": "vb-A0-to-come",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "venir",
+   "next": "2026-11-22",
+   "word": "to come"
+  },
+  {
+   "box": 0,
+   "example": "She drinks tea.",
+   "id": "vb-A0-to-drink",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "beber",
+   "next": "2026-11-22",
+   "word": "to drink"
+  },
+  {
+   "box": 0,
+   "example": "We eat lunch at two.",
+   "id": "vb-A0-to-eat",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "comer",
+   "next": "2026-11-22",
+   "word": "to eat"
+  },
+  {
+   "box": 0,
+   "example": "I go to work by bus.",
+   "id": "vb-A0-to-go",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "ir",
+   "next": "2026-11-22",
+   "word": "to go"
+  },
+  {
+   "box": 0,
+   "example": "I have a laptop.",
+   "id": "vb-A0-to-have",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "tener",
+   "next": "2026-11-22",
+   "word": "to have"
+  },
+  {
+   "box": 0,
+   "example": "I like coffee.",
+   "id": "vb-A0-to-like",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "gustar",
+   "next": "2026-11-22",
+   "word": "to like"
+  },
+  {
+   "box": 0,
+   "example": "I live in Mexico City.",
+   "id": "vb-A0-to-live",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "vivir",
+   "next": "2026-11-22",
+   "word": "to live"
+  },
+  {
+   "box": 0,
+   "example": "I see my friends on Fridays.",
+   "id": "vb-A0-to-see",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "ver",
+   "next": "2026-11-22",
+   "word": "to see"
+  },
+  {
+   "box": 0,
+   "example": "I speak a little English.",
+   "id": "vb-A0-to-speak",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "hablar",
+   "next": "2026-11-22",
+   "word": "to speak"
+  },
+  {
+   "box": 0,
+   "example": "I want some water.",
+   "id": "vb-A0-to-want",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "querer",
+   "next": "2026-11-22",
+   "word": "to want"
+  },
+  {
+   "box": 0,
+   "example": "He works in an office.",
+   "id": "vb-A0-to-work",
+   "lesson": "Verbos esenciales",
+   "level": "A0",
+   "meaning": "trabajar",
+   "next": "2026-11-22",
+   "word": "to work"
+  },
+  {
+   "box": 0,
+   "example": "I do my homework at night.",
+   "id": "vb-A1-to-do",
+   "lesson": "Verbos · nivel medio",
+   "level": "A1",
+   "meaning": "hacer (actividades)",
+   "next": "2026-11-23",
+   "word": "to do"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "agile",
+   "name": "Gestión de proyectos ágiles: Design Thinking y Scrum"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ag-test1",
+   "subject": "agile",
+   "text": "Test Tema 1. ¿Qué es Agile?",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-test2",
+   "subject": "agile",
+   "text": "Test Tema 2. El impacto de Agile",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-test3",
+   "subject": "agile",
+   "text": "Test Tema 3. Design Thinking",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-test4",
+   "subject": "agile",
+   "text": "Test Tema 4. Scrum: Overview",
+   "due": "2027-09-05",
+   "done": false
+  },
+  {
+   "id": "ag-testF",
+   "subject": "agile",
+   "text": "Test Final - Gestión de Proyectos Ágiles",
+   "due": "2027-09-05",
+   "done": false
+  }
+ ],
+ "days": [
+  "2026-11-22",
+  "2026-11-24"
+ ],
+ "videos": [
+  {
+   "date": "2026-11-24",
+   "done": false,
+   "id": "vid-9uNstWl6NS8",
+   "level": "A2",
+   "note": "Para ver en mis ratos libres. Anoto aquí lo que quiero repasar.",
+   "title": "Video de repaso de inglés",
+   "url": "https://www.youtube.com/watch?v=9uNstWl6NS8",
+   "yt": "9uNstWl6NS8"
+  }
+ ],
+ "favs": []
+}

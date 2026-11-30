@@ -1,0 +1,145 @@
+{
+ "items": [
+  {
+   "id": "u32-n1",
+   "type": "clase",
+   "title": "Unit 32: Present the topic(s) of a presentation",
+   "tags": [
+    "presentaciones",
+    "business-english",
+    "speaking"
+   ],
+   "date": "2026-11-24",
+   "body": "## Objetivo\nAbrir una presentación: saludar, presentarte, dar contexto, anunciar el propósito, esquematizar y pasar de un punto al siguiente (Business English 7, Unidad 32).\n\n## Estructura de una buena apertura\n- **Start signal**: Good morning / afternoon / evening. Welcome, everyone.\n- **Self-introduction**: My name’s …, and I’m … / For those of you who don’t know me, I’m …\n- **Context**: As you may know, … / As I am sure you are aware, …\n- **Purpose**: The purpose of my presentation is to propose … / I’m here today to introduce …\n- **Outline**: First, … Then, … And finally, … / I’ll start by … After that, I’ll go on to … I’ll wrap things up by …\n- **Transition**: That brings us to … / Let’s begin, then, with a look at …\n\n## Regla útil\nDespués de **by** y de **go on to** va el verbo con **-ing**: I’ll start by explaining…, I’ll wrap things up by giving examples… Cada punto del esquema mantiene la misma forma.\n\n## Transiciones del PDF\n- So, that brings us to my first question.\n- Are there any questions before I move on?\n- Now that we’ve established…, I’d like to move on to my second question.\n- That takes us to the next part of my presentation: …\n\n## Ejercicio final\nOrdenar quince fragmentos en una introducción completa: saludo, agradecimiento, contexto, propósito, esquema en tres partes. Mi orden propuesto está en la clase guiada; confírmalo con tu clase.\n\nOnline Practice: vacío en el PDF."
+  },
+  {
+   "id": "u32-g1",
+   "type": "gloss",
+   "title": "Frases para abrir y estructurar una presentación",
+   "tags": [
+    "presentaciones",
+    "frases",
+    "speaking"
+   ],
+   "date": "2026-11-24",
+   "body": "## Abrir\n- Good morning, everyone. Thank you very much for coming today.\n- As you know, I’ve been asked to … \n- The purpose of my presentation is to share some of my findings and to discuss …\n\n## Esquema\n- I will begin by giving examples of …\n- Secondly, I want to go over …\n- Finally, I would like to wrap up by talking about …\n\n## Transiciones\n- That brings us to …\n- Let’s begin, then, with a look at …\n- Are there any questions before I move on?\n- Now that we’ve established that …, I’d like to move on to …\n- That takes us to the next part of my presentation: …"
+  }
+ ],
+ "vocab": [
+  {
+   "id": "u32-v01",
+   "word": "to persuade (someone) to…",
+   "meaning": "persuadir a alguien de adoptar un enfoque o acción",
+   "example": "I need to persuade the team to adopt code reviews.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v02",
+   "word": "context",
+   "meaning": "contexto, antecedentes",
+   "example": "Let me give you some context before I show the numbers.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v03",
+   "word": "city council",
+   "meaning": "ayuntamiento, concejo municipal",
+   "example": "The city council approved the budget for the new plant.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v04",
+   "word": "to pull / withdraw funding",
+   "meaning": "retirar el financiamiento",
+   "example": "The board may pull funding if the project keeps falling behind.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v05",
+   "word": "to rehearse",
+   "meaning": "ensayar",
+   "example": "I always rehearse my demo twice before a client meeting.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v06",
+   "word": "outline",
+   "meaning": "esquema, puntos que vas a cubrir",
+   "example": "I’ll start with a quick outline of the talk.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v07",
+   "word": "to wrap up",
+   "meaning": "concluir, cerrar",
+   "example": "I’ll wrap up by summarizing the three main risks.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v08",
+   "word": "in decline",
+   "meaning": "en declive",
+   "example": "Sales of the old product are in decline.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v09",
+   "word": "to revamp",
+   "meaning": "renovar, rehacer",
+   "example": "We plan to revamp the onboarding process this quarter.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v10",
+   "word": "passing phase",
+   "meaning": "etapa pasajera",
+   "example": "The slowdown is just a passing phase.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v11",
+   "word": "to encounter",
+   "meaning": "encontrarse con, enfrentar",
+   "example": "We encountered several problems during the migration.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v12",
+   "word": "to transition",
+   "meaning": "pasar de un punto al siguiente; hacer la transición",
+   "example": "Let me transition to the next part of the presentation.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v13",
+   "word": "posture",
+   "meaning": "postura corporal",
+   "example": "Good posture makes you look more confident when you present.",
+   "box": 0,
+   "next": "2026-11-24"
+  },
+  {
+   "id": "u32-v14",
+   "word": "to project",
+   "meaning": "proyectar la voz (interpretación mía; el PDF no lo desarrolla)",
+   "example": "Speak clearly and project your voice to the back of the room.",
+   "box": 0,
+   "next": "2026-11-24"
+  }
+ ],
+ "subjects": [],
+ "tasks": [],
+ "days": []
+}

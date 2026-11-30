@@ -1,0 +1,279 @@
+{
+ "items": [
+  {
+   "id": "u29-n1",
+   "type": "clase",
+   "title": "Unit 29: Discuss ways to reduce risk",
+   "tags": [
+    "riesgos",
+    "business-english",
+    "vocabulario"
+   ],
+   "date": "2026-11-22",
+   "body": "## Objetivo\nConversar sobre formas de reducir riesgos (Business English 7, Unidad 29).\n\n## Warm-up: activos en riesgo\nEl diagrama del PDF parte de **RISKS** y lo divide en tres tipos de activos (assets): **Financial**, **Human** y **Physical**. Las cajas vacías son para tus propios ejemplos.\n\n## Lo esencial de la unidad\n- Un riesgo se mide por su **likelihood** (probabilidad) y la **severity** de sus consecuencias.\n- Hay verbos que se combinan con *risk*: pose, run, weigh, spread, assess, avoid, balance, carry, eliminate, face, identify, involve, minimize.\n- Cinco técnicas de gestión: Avoid, Transfer, Control, Accept, Diversify.\n\n## Tarea final\nSafety concerns: lista de dos o tres riesgos de seguridad de tu trabajo, con nivel (low, medium, high) y cómo evitarlos, eliminarlos o reducirlos. Ningún riesgo se «acepta».\n\nFrase de apoyo: *If it can be avoided, avoid it; if it cannot, reduce it.* (mía, no del PDF)"
+  },
+  {
+   "id": "u29-n2",
+   "type": "clase",
+   "title": "Verbos que van con risk (Unit 29)",
+   "tags": [
+    "riesgos",
+    "gramática",
+    "business-english"
+   ],
+   "date": "2026-11-22",
+   "body": "## Ejemplos del PDF\n- **to pose a risk**: representar un riesgo\n- **to run the risk of**: correr el riesgo de (+ verbo con -ing)\n- **to weigh the risk**: sopesar el riesgo\n- **to spread the risk**: repartir el riesgo\n\n## Banco de palabras\nassess, avoid, balance, carry, eliminate, face, identify, involve, minimize\n\n## Mi clasificación propuesta\nEl PDF deja dos filas con espacios en blanco: *Describing risk* y *Managing risk*. No trae las respuestas, así que esta es mi propuesta; confírmala con tu clase.\n- Describing risk: carry, face, involve (y pose, run, de los ejemplos)\n- Managing risk: assess, avoid, balance, eliminate, identify, minimize (y weigh, spread, de los ejemplos)\n\n## Ejemplos\n- Every new project **carries** some risk.\n- Small companies **face** many financial risks.\n- Working at heights **involves** serious risks.\n- First we **identify** and **assess** the risk.\n- We **balance** the risk against the benefit.\n- We try to **avoid**, **minimize** or **eliminate** it."
+  },
+  {
+   "id": "u29-n3",
+   "type": "clase",
+   "title": "Matriz de riesgo y técnicas de gestión (Unit 29)",
+   "tags": [
+    "riesgos",
+    "business-english"
+   ],
+   "date": "2026-11-22",
+   "body": "## Matriz de riesgo\nEje vertical: *Likelihood* (Probable, Possible, Improbable). Eje horizontal: *Severity of consequences* (Minor, Moderate, Major).\n- Probable: Minor = medium risk, Moderate = high risk, Major = high risk\n- Possible: Minor = low risk, Moderate = medium risk, Major = high risk\n- Improbable: Minor = low risk, Moderate = low risk, Major = medium risk\n\n## Áreas del PDF para evaluar\nnatural disasters, major projects, supply chain, information / computer systems, company finance / capital, major accidents / incidents, employee health and safety, markets / competition, politics / economy.\n\n## Técnicas de gestión de riesgos\nPalabras: Avoid, Transfer, Control, Accept, Diversify. Respuestas deducidas de las definiciones:\n- (1) **Accept**: decidir no gestionar riesgos demasiado pequeños o demasiado grandes\n- (2) **Transfer**: distribuir o compartir el riesgo con terceros (por ejemplo, aseguradoras)\n- (3) **Avoid**: no participar en actividades innecesariamente riesgosas\n- (4) **Control**: reducir la probabilidad o el impacto negativo de un riesgo\n- (5) **Diversify**: repartir el riesgo entre numerosos activos o procesos"
+  },
+  {
+   "id": "u29-n4",
+   "type": "clase",
+   "title": "Práctica oral: Safety concerns",
+   "tags": [
+    "speaking",
+    "riesgos"
+   ],
+   "date": "2026-11-22",
+   "body": "## La tarea\nHubo muchos accidentes y lesiones en tu lugar de trabajo y en toda la empresa el año pasado. La dirección introducirá una nueva política de seguridad. Para ayudar con su implementación te piden:\n- Hacer una lista de dos o tres riesgos de seguridad donde trabajas\n- Asignar un nivel de riesgo a cada uno (low, medium o high)\n- Decidir cuáles se pueden evitar o eliminar (ningún riesgo será «accepted»)\n- Sugerir formas de reducir los de nivel medio a alto\n\n## Plantilla\nEdítala con tus casos reales; los corchetes son para completar.\n- Risk 1: [describe] | Level: [low / medium / high] | Action: [avoid / eliminate / reduce by...]\n- Risk 2: [describe] | Level: [low / medium / high] | Action: [avoid / eliminate / reduce by...]\n- Risk 3: [describe] | Level: [low / medium / high] | Action: [avoid / eliminate / reduce by...]\n\n## Frases útiles\n- One safety risk in my workplace is...\n- I would rate it as high because it is probable and the consequences could be major.\n- This risk can be eliminated by...\n- To reduce it, we could...\n- Because no risks will be accepted, we need to..."
+  }
+ ],
+ "vocab": [
+  {
+   "id": "u29-v01",
+   "word": "asset",
+   "meaning": "activo; recurso valioso (el PDF lo equipara a «ventaja»)",
+   "example": "Our data is one of the company's most valuable assets.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v02",
+   "word": "(to put) at risk",
+   "meaning": "(poner) en riesgo",
+   "example": "Skipping safety checks puts the whole team at risk.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v03",
+   "word": "to minimize",
+   "meaning": "minimizar, reducir al mínimo",
+   "example": "We installed alarms to minimize the damage from fires.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v04",
+   "word": "health",
+   "meaning": "salud",
+   "example": "Employee health and safety comes first.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v05",
+   "word": "supply chain",
+   "meaning": "cadena de suministro",
+   "example": "A delay in the supply chain can stop production.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v06",
+   "word": "likelihood",
+   "meaning": "probabilidad de que algo ocurra",
+   "example": "The likelihood of a server failure is low.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v07",
+   "word": "(im)probable",
+   "meaning": "(im)probable",
+   "example": "A major flood is improbable in this area.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v08",
+   "word": "consequences",
+   "meaning": "consecuencias",
+   "example": "The consequences of a data leak can be severe.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v09",
+   "word": "severity",
+   "meaning": "gravedad",
+   "example": "We rate each risk by its likelihood and severity.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v10",
+   "word": "numerous",
+   "meaning": "numerosos",
+   "example": "The company has numerous suppliers in different countries.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v11",
+   "word": "to engage in",
+   "meaning": "participar en, dedicarse a",
+   "example": "The company does not engage in risky investments.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v12",
+   "word": "to diversify",
+   "meaning": "diversificar",
+   "example": "They diversified their suppliers to reduce risk.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v13",
+   "word": "third party",
+   "meaning": "tercero (persona o empresa ajena)",
+   "example": "We transfer part of the risk to a third party, such as an insurance company.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v14",
+   "word": "to pose a risk",
+   "meaning": "representar un riesgo",
+   "example": "Old equipment poses a risk to workers.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v15",
+   "word": "to run the risk of",
+   "meaning": "correr el riesgo de",
+   "example": "If we skip the backups, we run the risk of losing data.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v16",
+   "word": "to weigh the risk",
+   "meaning": "sopesar el riesgo",
+   "example": "Managers must weigh the risk before approving a new project.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v17",
+   "word": "to spread the risk",
+   "meaning": "repartir o distribuir el riesgo",
+   "example": "Investing in several markets spreads the risk.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v18",
+   "word": "to assess",
+   "meaning": "evaluar",
+   "example": "First we assess the risk, then we decide what to do.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v19",
+   "word": "to avoid",
+   "meaning": "evitar",
+   "example": "We avoid activities that are unnecessarily risky.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v20",
+   "word": "to balance",
+   "meaning": "equilibrar",
+   "example": "We balance the risk against the possible benefit.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v21",
+   "word": "to carry (a risk)",
+   "meaning": "conllevar (un riesgo)",
+   "example": "Every new project carries some risk.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v22",
+   "word": "to eliminate",
+   "meaning": "eliminar",
+   "example": "Better lighting can eliminate some accidents.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v23",
+   "word": "to face (a risk)",
+   "meaning": "enfrentar (un riesgo)",
+   "example": "Small companies face many financial risks.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v24",
+   "word": "to identify",
+   "meaning": "identificar",
+   "example": "The first step is to identify the main risks.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v25",
+   "word": "to involve",
+   "meaning": "implicar",
+   "example": "Working at heights involves serious risks.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v26",
+   "word": "to transfer",
+   "meaning": "transferir",
+   "example": "Insurance lets us transfer risk to another company.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v27",
+   "word": "to control",
+   "meaning": "controlar, mantener bajo control",
+   "example": "We control the risk with regular inspections.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u29-v28",
+   "word": "to accept",
+   "meaning": "aceptar",
+   "example": "Some very small risks are simply accepted.",
+   "box": 0,
+   "next": "2026-11-22"
+  }
+ ],
+ "subjects": [],
+ "tasks": [],
+ "days": []
+}

@@ -1,0 +1,340 @@
+{
+ "items": [
+  {
+   "id": "u31-n1",
+   "type": "clase",
+   "title": "Unit 31: Describe information security risks and best practices",
+   "tags": [
+    "seguridad",
+    "business-english",
+    "vocabulario"
+   ],
+   "date": "2026-11-22",
+   "body": "## Objetivo\nDescribir riesgos de seguridad de la información y buenas prácticas (Business English 7, Unidad 31).\n\n## Amenazas\n- **hacking**: usar una computadora para acceder sin autorización a datos de otra computadora o sistema.\n- **phishing**: correos falsos y sitios fraudulentos para engañar a alguien y obtener datos personales (tarjetas, cuentas bancarias).\n- **skimming**: copia ilegal de la información de una tarjeta de crédito o débito.\n- **malware**: cualquier software malicioso (spyware, troyanos, virus, gusanos) usado para interrumpir equipos, robar información sensible o entrar a redes privadas.\n\n## Riesgos: ¿estamos invitando problemas?\n- Robo o pérdida de PCs, laptops, móviles y archivos en papel\n- Manejo o almacenamiento inseguro de datos personales y sensibles\n- Uso de software desconocido, riesgoso o falsificado (counterfeit)\n- Eliminación o reutilización insegura de documentos y dispositivos de almacenamiento\n- Contraseñas comprometidas\n- Parches y actualizaciones sin instalar\n- Computadoras infectadas con virus\n- Fallas en software y aplicaciones propietarias\n\n## Anécdotas del warm-up\n- Una computadora comprada a una empresa tenía el disco duro sin borrar: miles de documentos confidenciales y números de seguro social.\n- Un doctor comprometió su usuario y contraseña al responder un spam; la cuenta tenía datos médicos de cientos de pacientes.\n\n## Tarea final\nComo parte de una campaña de concientización, el CISO pide: identificar los mayores factores de riesgo de tu departamento, sugerir cómo pueden ayudar los empleados a gestionarlos y dar ejemplos de brechas de seguridad reales. Prepárate para presentarlo.\n\nFrase clave: *An ounce of prevention is worth a pound of cure.*"
+  },
+  {
+   "id": "u31-n2",
+   "type": "clase",
+   "title": "Prefijos de negación (Unit 31)",
+   "tags": [
+    "gramática",
+    "vocabulario",
+    "business-english"
+   ],
+   "date": "2026-11-22",
+   "body": "## Prefijos de negación\n- **anti-**: antibacterial, antivirus, anticlockwise (UK)\n- **counter-**: counteract, counteroffer, counterclockwise (US)\n- **dis-**: disable, dishonest, disadvantage\n- **il-**: illegal, illegitimate, illicit\n- **im-**: immeasurable, impractical, improper\n- **in-**: ineffective, inefficient, insecure\n- **ir-**: irreparable, irreplaceable, irresponsible\n- **non-**: noncompliance, nonessential, nonexistent\n- **un-**: undetected, unencrypted, unstable\n\n## Práctica (completar con el prefijo correcto)\nRespuestas propuestas, confírmalas con tu clase:\n- (1) Improper\n- (2) irreparable\n- (3) undetected\n- (4) antivirus\n- (5) counteract\n- (6) ineffective\n- (7) nonexistent\n\nTexto completo: *Improper computer maintenance may leave systems vulnerable to attack. Viruses and other malware can cause irreparable damage. Some malicious programs can go undetected, logging keystrokes and stealing data. Even if antivirus software is installed, it cannot counteract the latest threats if it is not kept up-to-date, and it can be almost as ineffective as if it were nonexistent.*\n\nRegla práctica: l delante de l (illegal), m o p delante de im- (impractical), r delante de ir- (irreparable)."
+  },
+  {
+   "id": "u31-n3",
+   "type": "clase",
+   "title": "Práctica oral: riesgos de seguridad en mi equipo",
+   "tags": [
+    "speaking",
+    "seguridad"
+   ],
+   "date": "2026-11-22",
+   "body": "## Borrador para presentar\nEdítalo con tu caso real; los corchetes son para completar.\n\n\"The biggest risk in my team is [compromised passwords]. Sometimes people reuse the same password or share credentials in chat.\"\n\n\"One way employees can help manage this risk is by [using a password manager] and by [installing security patches on time].\"\n\n\"A well-known example of a security breach is [your example].\"\n\n## Frases útiles\n- The biggest risk factor in my department is...\n- One way to manage this risk is...\n- Employees can help by...\n- For example, ... (a real case)\n- Prevention is better than cure.\n\n## Vocabulario para usar\nphishing, malware, sensitive information, unauthorized access, to compromise, to dispose of, patch, flaw."
+  }
+ ],
+ "vocab": [
+  {
+   "id": "u31-v01",
+   "word": "to wipe",
+   "meaning": "borrar por completo (un disco o dispositivo)",
+   "example": "Always wipe the hard drive before you sell an old computer.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v02",
+   "word": "hard drive",
+   "meaning": "disco duro",
+   "example": "The hard drive contained thousands of confidential documents.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v03",
+   "word": "inadvertently",
+   "meaning": "sin querer, por descuido",
+   "example": "He inadvertently shared his password when he answered a spam email.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v04",
+   "word": "to compromise (a system)",
+   "meaning": "comprometer, vulnerar la seguridad (de un sistema)",
+   "example": "A weak password can compromise the whole system.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v05",
+   "word": "malicious",
+   "meaning": "malicioso, con mala intención",
+   "example": "A malicious program was logging every keystroke.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v06",
+   "word": "to disrupt",
+   "meaning": "interrumpir, alterar el funcionamiento",
+   "example": "The attack disrupted our servers for two hours.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v07",
+   "word": "sensitive (information)",
+   "meaning": "(información) confidencial o delicada",
+   "example": "Never send sensitive information by unencrypted email.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v08",
+   "word": "(un)authorized",
+   "meaning": "(no) autorizado",
+   "example": "Only authorized staff can enter the server room.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v09",
+   "word": "fraudulent",
+   "meaning": "fraudulento",
+   "example": "The fraudulent website looked exactly like our bank's.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v10",
+   "word": "to trick (someone) into doing something",
+   "meaning": "engañar a alguien para que haga algo",
+   "example": "Phishing emails try to trick you into revealing your password.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v11",
+   "word": "username",
+   "meaning": "nombre de usuario",
+   "example": "Your username is visible, but your password must stay private.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v12",
+   "word": "password",
+   "meaning": "contraseña",
+   "example": "Use a long password and change it regularly.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v13",
+   "word": "hacking",
+   "meaning": "acceso no autorizado a un sistema informático",
+   "example": "Hacking is using a computer to gain unauthorized access to data.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v14",
+   "word": "phishing",
+   "meaning": "correos y sitios falsos para robar datos personales",
+   "example": "I reported the phishing email to the security team.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v15",
+   "word": "skimming",
+   "meaning": "copia ilegal de los datos de una tarjeta",
+   "example": "Skimming devices are sometimes hidden inside ATMs.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v16",
+   "word": "malware",
+   "meaning": "software malicioso",
+   "example": "Malware can steal data without the user knowing.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v17",
+   "word": "antibacterial",
+   "meaning": "antibacterial",
+   "example": "Antibacterial soap helps kill germs.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v18",
+   "word": "antivirus",
+   "meaning": "antivirus",
+   "example": "Antivirus software must be kept up-to-date.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v19",
+   "word": "to counteract",
+   "meaning": "contrarrestar",
+   "example": "Regular updates help counteract the latest threats.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v20",
+   "word": "counterclockwise (UK: anticlockwise)",
+   "meaning": "en sentido contrario a las agujas del reloj",
+   "example": "Turn the dial counterclockwise to unlock the cabinet.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v21",
+   "word": "illegitimate",
+   "meaning": "ilegítimo",
+   "example": "They were using an illegitimate copy of the software.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v22",
+   "word": "illicit",
+   "meaning": "ilícito",
+   "example": "Illicit access to customer data is a serious crime.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v23",
+   "word": "improper",
+   "meaning": "inadecuado, indebido",
+   "example": "Improper maintenance can leave systems vulnerable.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v24",
+   "word": "irreparable",
+   "meaning": "irreparable",
+   "example": "The virus caused irreparable damage to the files.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v25",
+   "word": "irreplaceable",
+   "meaning": "insustituible",
+   "example": "Those old records are irreplaceable.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v26",
+   "word": "undetected",
+   "meaning": "sin ser detectado",
+   "example": "Some malware stays undetected for months.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v27",
+   "word": "unencrypted",
+   "meaning": "sin cifrar",
+   "example": "An unencrypted laptop is a big risk if it is stolen.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v28",
+   "word": "to log",
+   "meaning": "registrar",
+   "example": "The program logs every key you press.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v29",
+   "word": "keystroke",
+   "meaning": "pulsación de tecla",
+   "example": "Spyware can record your keystrokes.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v30",
+   "word": "patch",
+   "meaning": "parche (de software)",
+   "example": "Install the security patch as soon as possible.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v31",
+   "word": "to infect",
+   "meaning": "infectar",
+   "example": "Opening the attachment infected the computer.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v32",
+   "word": "flaw",
+   "meaning": "falla, defecto",
+   "example": "Hackers found a flaw in the application.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v33",
+   "word": "flawed",
+   "meaning": "defectuoso, con fallas",
+   "example": "The design of the system was flawed.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v34",
+   "word": "to dispose of",
+   "meaning": "deshacerse de, desechar",
+   "example": "Dispose of old documents in a secure way.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v35",
+   "word": "disposal",
+   "meaning": "eliminación, desecho",
+   "example": "Insecure disposal of paper files can leak data.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v36",
+   "word": "cybercrime",
+   "meaning": "ciberdelito",
+   "example": "According to reports, cybercrime is on the rise worldwide.",
+   "box": 0,
+   "next": "2026-11-22"
+  },
+  {
+   "id": "u31-v37",
+   "word": "An ounce of prevention is worth a pound of cure",
+   "meaning": "más vale prevenir que lamentar",
+   "example": "We train the staff because an ounce of prevention is worth a pound of cure.",
+   "box": 0,
+   "next": "2026-11-22"
+  }
+ ],
+ "subjects": [],
+ "tasks": [],
+ "days": []
+}
